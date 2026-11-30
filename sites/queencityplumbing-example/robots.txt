@@ -1,0 +1,5 @@
+# Pages: / , /services/ , /about/ , /contact/
+User-agent: *
+Allow: /
+
+Sitemap: https://queencityplumbing.example/sitemap.xml
