@@ -37,7 +37,19 @@ const BOOKING_ENABLED = false;
   const root = document.documentElement;
   window.__qcReady = true; // tells the head script that this file loaded
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const animated = root.classList.contains("js");
+  /* On a slow connection the head script may have given up waiting and shown the plain page.
+     If so, switch motion back on without hiding anything already on screen: whatever is in
+     (or above) the viewport is marked as revealed in the same step, and only content further
+     down animates as the visitor scrolls. */
+  const lateStart = !root.classList.contains("js");
+  let alreadySeen = [];
+  if (lateStart) {
+    alreadySeen = Array.from(document.querySelectorAll("[data-reveal], [data-draw], .step"))
+      .filter((el) => el.getBoundingClientRect().top < window.innerHeight);
+    root.classList.remove("play-intro");
+    root.classList.add("js", "is-loaded");
+    alreadySeen.forEach((el) => el.classList.add("is-in"));
+  }
 
   /* ---------- Phone numbers (call tracking) ---------- */
   document.querySelectorAll("[data-call-tracking]").forEach((link) => {
@@ -109,8 +121,7 @@ const BOOKING_ENABLED = false;
   /* ---------- Contact form ---------- */
   initForm();
 
-  /* Everything below is motion. Skip it if the head script fell back to no-JS mode. */
-  if (!animated) return;
+  /* ---------- Everything below is motion ---------- */
 
   /* ---------- Load sequence: intro (home, once per visit) then headline ---------- */
   const startPage = () => root.classList.add("is-loaded");
@@ -149,7 +160,8 @@ const BOOKING_ENABLED = false;
 
   /* ---------- Scroll reveals (IntersectionObserver) ---------- */
   const revealTargets = document.querySelectorAll("[data-reveal], [data-draw]:not([data-draw='load']), .step");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  // Reduced motion still uses these triggers; the CSS turns each reveal into a plain fade.
+  if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -158,7 +170,7 @@ const BOOKING_ENABLED = false;
         }
       });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0 }); // threshold 0: clip-path reveals start with no visible area
-    revealTargets.forEach((el) => io.observe(el));
+    revealTargets.forEach((el) => { if (!el.classList.contains("is-in")) io.observe(el); });
   } else {
     revealTargets.forEach((el) => el.classList.add("is-in"));
   }

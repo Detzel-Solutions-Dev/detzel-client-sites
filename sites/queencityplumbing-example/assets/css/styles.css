@@ -618,15 +618,37 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; text-wrap: pretty; }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
 
 /* 16. Reduced motion ---------------------------------------------------- */
+/* Large motion (sliding, wiping, scaling, pinning, tickers, looping effects) is turned off.
+   Gentle opacity fades and self-drawing lines stay, and all content remains visible. */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  ::view-transition-old(root) { animation: vt-fade-out 0.25s ease both; }
+  ::view-transition-new(root) { animation: vt-fade-in 0.3s ease both; }
+
+  /* Looping and decorative movement */
   .marquee__track { animation: none; flex-wrap: wrap; width: auto; }
   .marquee__group[aria-hidden="true"] { display: none; }
   .marquee__group { flex-wrap: wrap; padding-inline: var(--gutter); }
   .drip, .ripple { display: none; }
-  .js [data-reveal], .js .kinetic .line > span, .js .hero-fade, .js .hero-panel { opacity: 1; transform: none; clip-path: none; }
-  .draw-ready .draw-me { stroke-dashoffset: 0; }
+  .valve, .pulse-dot::after, .spinner, .form.is-shake { animation: none; }
   .play-intro .intro { display: none; }
+
+  /* Reveals become fades: no movement, no wipes */
+  .js [data-reveal], .js .kinetic .line > span, .js .hero-fade, .js .hero-panel {
+    transform: none !important; clip-path: none !important;
+    transition: opacity 0.7s ease; transition-delay: calc(var(--i, 0) * 0.06s);
+  }
+  .js [data-reveal] { opacity: 0; }
+  .js [data-reveal].is-in { opacity: 1; }
+  .js .kinetic .line > span, .js .hero-fade, .js .hero-panel { opacity: 0; }
+  .js.is-loaded .kinetic .line > span, .js.is-loaded .hero-fade, .js.is-loaded .hero-panel { opacity: 1; }
+
+  /* Menu and call bar fade instead of sliding */
+  .js .nav__menu { clip-path: none !important; opacity: 0; transition: opacity 0.25s, visibility 0s linear 0.25s !important; }
+  .js .nav-open .nav__menu { opacity: 1; transition: opacity 0.25s, visibility 0s !important; }
+  .js .nav__link, .js .nav__menu-call { transform: none !important; }
+  .js .callbar { transform: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s linear 0.3s; }
+  .js .callbar.is-visible { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
 }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
