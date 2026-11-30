@@ -1,0 +1,26 @@
+{
+  // Detzel Solutions — hosting for every client website.
+  // Each client lives in its own folder: sites/<folder>/index.html
+  // Preview:  https://sites.detzelsolutions.com/<folder>/
+  // Live:     the client's own domain, once you add it under Settings → Domains & Routes
+  "name": "detzel-client-sites",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "./sites",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+
+  "routes": [
+    { "pattern": "sites.detzelsolutions.com", "custom_domain": true }
+  ],
+
+  "vars": {
+    "PREVIEW_HOST": "sites.detzelsolutions.com"
+  }
+}
