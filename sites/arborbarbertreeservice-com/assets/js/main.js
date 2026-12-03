@@ -16,8 +16,11 @@
    FORM_TIMEOUT  : Request timeout in milliseconds.
    FACEBOOK_URL  : Verified Facebook page.
    TIKTOK_URL    : Leave "" until the client provides it. Links stay hidden while empty.
-   GOOGLE_REVIEWS_URL : Leave "" until the exact Google Business listing is
-                   verified. The "Read All Google Reviews" button stays hidden while empty.
+   GOOGLE_REVIEWS_URL : Verified Google Business listing (Reviews tab). Used by the
+                   "Read All Google Reviews" button and as the fallback for review cards.
+   REVIEW_LINKS  : Optional direct link to each customer's own Google review, keyed by
+                   the reviewer's name. Paste a review's "Share" link here; empty values
+                   fall back to GOOGLE_REVIEWS_URL.
    --------------------------------------------------------------------- */
 const FORM_ENDPOINT = "https://leads.detzelsolutions.com/v1/lead";
 const CLIENT_KEY = "abor-barber-tree-service-hu7ndm";
@@ -26,7 +29,18 @@ const BUSINESS_PHONE = "(513) 781-7142";
 const FORM_TIMEOUT = 15000;
 const FACEBOOK_URL = "https://www.facebook.com/ArborBarberTreeServiceLLC/";
 const TIKTOK_URL = "";
-const GOOGLE_REVIEWS_URL = "";
+const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/Arbor+Barber+Tree+Service+LLC/@39.0269729,-84.609335,17z/data=!4m8!3m7!1s0x8841b9a466e4fa69:0xbb58e64215a9eba9!8m2!3d39.0269729!4d-84.609335!9m1!1b1!16s%2Fg%2F11hztq18q8";
+const REVIEW_LINKS = {
+  "Cassi Schabell": "https://maps.app.goo.gl/BPxGKLx5Qp3Q4jh47",
+  "Alex Williams": "",
+  "Austin Gates": "",
+  "Bob Smith": "",
+  "Kelly Johnston": "",
+  "Allyson Rich": "",
+  "Thomas Folsom": "",
+  "Ben Baby": "",
+  "Daniel Chal": ""
+};
 /* ------------------------------------------------------------------- */
 
 (function () {
@@ -65,6 +79,10 @@ const GOOGLE_REVIEWS_URL = "";
     $$("[data-google-reviews]").forEach((a) => {
       if (GOOGLE_REVIEWS_URL) { a.setAttribute("href", GOOGLE_REVIEWS_URL); a.hidden = false; }
       else a.hidden = true;
+    });
+    $$("[data-review-link]").forEach((a) => {
+      const url = REVIEW_LINKS[a.getAttribute("data-review-link")] || GOOGLE_REVIEWS_URL;
+      if (url) a.setAttribute("href", url);
     });
     $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
   }
@@ -164,7 +182,7 @@ const GOOGLE_REVIEWS_URL = "";
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     targets.forEach((t) => io.observe(t));
   }
 
@@ -205,7 +223,7 @@ const GOOGLE_REVIEWS_URL = "";
       galleryOffsets = items.map((it) => {
         const cx = it.offsetLeft + it.offsetWidth / 2 - gw / 2;
         const cy = it.offsetTop + it.offsetHeight / 2 - gh / 2;
-        return { el: it, dx: cx * 0.22, dy: cy * 0.18 + 70 };
+        return { el: it, dx: cx * 0.12, dy: cy * 0.1 + 40 };
       });
       gallery.classList.add("is-converge");
     };
@@ -248,7 +266,7 @@ const GOOGLE_REVIEWS_URL = "";
         galleryOffsets.forEach((o) => {
           o.el.style.setProperty("--gx", (o.dx * inv).toFixed(1) + "px");
           o.el.style.setProperty("--gy", (o.dy * inv).toFixed(1) + "px");
-          o.el.style.setProperty("--gs", (1 - 0.12 * inv).toFixed(3));
+          o.el.style.setProperty("--gs", (1 - 0.06 * inv).toFixed(3));
         });
       }
       lastY = y;
@@ -358,6 +376,35 @@ const GOOGLE_REVIEWS_URL = "";
       entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
     }, { rootMargin: "-45% 0px -50% 0px" });
     items.forEach((it) => io.observe(it));
+    // Start loading the showcase photos shortly before the section arrives.
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      $$(".showcase__slide img", root).forEach((img) => { img.loading = "eager"; });
+      obs.disconnect();
+    }, { rootMargin: "900px 0px" }).observe(root);
+  }
+
+  /* ---------- Full photo collection toggle ---------- */
+  function initGalleryMore() {
+    const btn = $(".g-more-toggle");
+    const grid = $("#gallery-more");
+    if (!btn || !grid) return;
+    const label = $(".g-more-toggle__text", btn);
+    const total = btn.getAttribute("data-total");
+    grid.hidden = true;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      grid.hidden = !open;
+      if (label) label.textContent = open ? "Show Fewer Photos" : "View All " + total + " Photos";
+      if (open) {
+        const first = $("button", grid);
+        if (first) first.focus({ preventScroll: true });
+      } else {
+        btn.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "center" });
+      }
+    });
   }
 
   /* ---------- Gallery lightbox ---------- */
@@ -709,6 +756,7 @@ const GOOGLE_REVIEWS_URL = "";
     initReveals();
     initScrollEffects();
     initShowcase();
+    initGalleryMore();
     initLightbox();
     $$(".carousel").forEach(initCarousel);
     initMarquee();
