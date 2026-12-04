@@ -965,7 +965,8 @@ html.menu-open .site-header { transform: none; }
 .media-pair figure:last-child { aspect-ratio: 3 / 4.4; margin-bottom: 48px; }
 .media-pair img { width: 100%; height: 100%; object-fit: cover; }
 .media-pair figcaption { position: absolute; left: 0; bottom: 0; background: var(--white); color: var(--navy); font-size: .78rem; font-weight: 700; padding: 7px 12px; max-width: 100%; }
-.media-solo { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 4.6; margin: 0; }
+.media-solo { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1 / 1; margin: 0; background: var(--paper-2); }
+.media-solo img { width: 100%; height: 115%; object-fit: cover; }
 .media-solo .type-panel { height: 100%; }
 
 .emergency { background: var(--red); color: var(--white); }
