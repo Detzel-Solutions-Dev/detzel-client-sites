@@ -384,6 +384,27 @@ const REVIEW_LINKS = {
     }, { rootMargin: "900px 0px" }).observe(root);
   }
 
+  /* ---------- Gallery color settle (homepage gallery only) ----------
+     Each photo starts slightly muted and settles to full color once, with a
+     short stagger and a one-time barber-pole stripe sweep along its bottom edge. */
+  function initGalleryColor() {
+    if (!canObserve || prefersReduced() || !html.classList.contains("anim-ready")) return;
+    const tiles = $$(".gallery .g-item:not(.g-quote), .gallery .g-tile");
+    if (!tiles.length) return;
+    tiles.forEach((t) => t.classList.add("g-color"));
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.style.setProperty("--g-d", Math.min(i, 6) * 60 + "ms");
+        entry.target.classList.add("is-colored");
+        io.unobserve(entry.target);
+        i++;
+      });
+    }, { threshold: 0.2 });
+    tiles.forEach((t) => io.observe(t));
+  }
+
   /* ---------- Full photo collection toggle ---------- */
   function initGalleryMore() {
     const btn = $(".g-more-toggle");
@@ -755,6 +776,7 @@ const REVIEW_LINKS = {
     initScrollEffects();
     initShowcase();
     initGalleryMore();
+    initGalleryColor();
     initLightbox();
     $$(".carousel").forEach(initCarousel);
     initMarquee();

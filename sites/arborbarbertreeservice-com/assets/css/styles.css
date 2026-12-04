@@ -670,7 +670,7 @@ html.menu-open .site-header { transform: none; }
   position: relative;
 }
 .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
-.g-item button:hover img, .g-item button:focus-visible img { transform: scale(1.045); }
+
 .g-item figcaption {
   position: absolute; left: 0; bottom: 0; right: 0;
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -687,6 +687,8 @@ html.menu-open .site-header { transform: none; }
 /* Desktop editorial layout */
 @media (min-width: 900px) {
   .g-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(80px, 8.4vw, 124px); gap: 16px; }
+  .g-w1 { grid-column: 1 / span 7; grid-row: span 4; }
+  .g-w2 { grid-column: 8 / span 5; grid-row: span 4; }
   .g-a { grid-column: 1 / span 5; grid-row: span 6; }
   .g-b { grid-column: 6 / span 4; grid-row: span 3; }
   .g-c { grid-column: 10 / span 3; grid-row: span 4; }
@@ -761,9 +763,56 @@ html.menu-open .site-header { transform: none; }
 @media (min-width: 1100px) { .g-more { columns: 4; } }
 .g-tile { break-inside: avoid; margin: 0 0 12px; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
 @media (min-width: 700px) { .g-tile { margin-bottom: 16px; } }
-.g-tile button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.g-tile button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .g-tile img { width: 100%; height: auto; transition: transform 1s var(--ease-out); }
-.g-tile button:hover img, .g-tile button:focus-visible img { transform: scale(1.04); }
+
+
+/* Gallery color settle + barber-pole sweep (homepage gallery only).
+   main.js adds .g-color after it initializes; without JS photos stay full color. */
+:root { --pole-svg-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='5'%3E%3Crect width='15' height='5' fill='%23f5f2ec'/%3E%3Cpath d='M0 5 3.75 0h3.75L3.75 5z' fill='%23c0000e'/%3E%3Cpath d='M7.5 5 11.25 0H15l-3.75 5z' fill='%23001c50'/%3E%3C/svg%3E"); }
+.gallery .g-item img, .gallery .g-tile img { transition: filter .5s ease-out, transform .6s var(--ease-out); transition-delay: var(--g-d, 0ms), 0ms; }
+.anim-ready .gallery .g-color img { filter: saturate(.75); }
+.anim-ready .gallery .g-color.is-colored img { filter: none; }
+.gallery .g-color::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  z-index: 3;
+  background: var(--pole-svg-cream) repeat-x left center / 15px 5px;
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.anim-ready .gallery .g-color.is-colored::before { animation: g-pole-sweep .9s var(--ease-out) var(--g-d, 0ms) 1 both; }
+@keyframes g-pole-sweep {
+  0% { opacity: 0; transform: translateX(-100%); }
+  20% { opacity: 1; }
+  65% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(0); }
+}
+/* Keep the sweep inside each tile, and keep focus outlines visible inside the clip */
+.gallery .g-item.g-color, .gallery .g-tile.g-color { overflow: hidden; }
+.gallery .g-item button:focus-visible, .gallery .g-tile button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+/* Branded edge accent + subtle zoom on hover or keyboard focus */
+.gallery .g-item button::after, .gallery .g-tile button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 3px solid var(--red);
+  border-bottom-color: var(--blue);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.gallery .g-item button:focus-visible::after, .gallery .g-tile button:focus-visible::after { opacity: 1; }
+.gallery .g-item button:focus-visible img, .gallery .g-tile button:focus-visible img { transform: scale(1.025); }
+@media (hover: hover) {
+  .gallery .g-item button:hover::after, .gallery .g-tile button:hover::after { opacity: 1; }
+  .gallery .g-item button:hover img, .gallery .g-tile button:hover img { transform: scale(1.025); }
+}
 
 /* ---------- 16. Reviews carousel ---------- */
 .reviews { background: var(--paper); overflow: hidden; }
@@ -965,8 +1014,14 @@ html.menu-open .site-header { transform: none; }
 .media-pair figure:last-child { aspect-ratio: 3 / 4.4; margin-bottom: 48px; }
 .media-pair img { width: 100%; height: 100%; object-fit: cover; }
 .media-pair figcaption { position: absolute; left: 0; bottom: 0; background: var(--white); color: var(--navy); font-size: .78rem; font-weight: 700; padding: 7px 12px; max-width: 100%; }
+.media-stack { display: grid; gap: 14px; }
+.media-stack figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
+.media-stack__lead { aspect-ratio: 3 / 2; }
+.media-stack__detail { aspect-ratio: 1060 / 793; width: 82%; margin-left: auto !important; }
+.media-stack img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1000px) { .svc-block__media:has(.media-stack) { position: static; } }
 .media-solo { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1 / 1; margin: 0; background: var(--paper-2); }
-.media-solo img { width: 100%; height: 115%; object-fit: cover; }
+.media-solo img { width: 100%; height: 100%; object-fit: cover; }
 .media-solo .type-panel { height: 100%; }
 
 .emergency { background: var(--red); color: var(--white); }
@@ -1263,6 +1318,8 @@ html:not(.anim-ready) .area-map-svg .draw { stroke-dashoffset: 0; }
   .anim-ready [data-reveal], .anim-ready [data-stagger] > *, .anim-ready .split[data-split] .w > span, .anim-ready .pole-wipe span, .anim-ready .stars .icon, .anim-ready .review-card__quote-mark { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .anim-ready [data-reveal] img { transform: none !important; }
   .anim-ready [data-reveal^="wipe"]::after { display: none !important; }
+  .gallery .g-item img, .gallery .g-tile img, .anim-ready .gallery .g-color img { filter: none !important; transform: none !important; }
+  .gallery .g-color::before { display: none !important; animation: none !important; }
   .marquee__track { animation: none !important; flex-wrap: wrap; width: auto; }
   .marquee__group[aria-hidden="true"] { display: none; }
   .pole-stripes, .announce__dot { animation: none !important; }
