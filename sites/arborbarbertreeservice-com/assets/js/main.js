@@ -720,6 +720,13 @@ const REVIEW_LINKS = {
         (okName ? fields.email.el : fields.name.el).focus();
         return;
       }
+      // Turnstile fills this hidden field once the security check passes.
+      const tokenField = form.querySelector('[name="cf-turnstile-response"]');
+      const turnstileToken = tokenField ? tokenField.value : "";
+      if (!turnstileToken) {
+        setStatus("error", "Please complete the security check above, then send your request again. If it does not appear, please call us at " + callLink() + ".");
+        return;
+      }
       const payload = {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
@@ -728,7 +735,8 @@ const REVIEW_LINKS = {
         message: form.elements.message.value.trim(),
         _gotcha: form.elements._gotcha.value,
         client_key: CLIENT_KEY,
-        _page: window.location.pathname
+        _page: window.location.pathname,
+        "cf-turnstile-response": turnstileToken
       };
       setLoading(true);
       const controller = "AbortController" in window ? new AbortController() : null;
@@ -746,8 +754,12 @@ const REVIEW_LINKS = {
           form.reset();
           Object.keys(fields).forEach((k) => setFieldError(fields[k].el, ""));
           setStatus("success", "<strong>Thank you! Your estimate request has been submitted.</strong>");
+        } else if (res.status === 400 && data && data.error === "verification_failed") {
+          setStatus("error", "The security check could not be verified. Please complete it again and send your request, or call us at " + callLink() + ".");
         } else if (res.status === 400) {
           setStatus("error", "Something in the form needs another look. Please check your name and email and try again, or call us at " + callLink() + ".");
+        } else if (res.status === 403) {
+          setStatus("error", "The security check could not be verified. Please complete it again and send your request, or call us at " + callLink() + ".");
         } else if (res.status === 429) {
           setStatus("error", "Too many requests were sent in a short time. Please wait a few minutes and try again, or call us at " + callLink() + ".");
         } else {
@@ -763,6 +775,11 @@ const REVIEW_LINKS = {
       } finally {
         clearTimeout(timer);
         setLoading(false);
+        // Turnstile tokens are single-use: get a fresh one for the next attempt.
+        const widget = form.querySelector(".cf-turnstile");
+        if (widget && window.turnstile && typeof window.turnstile.reset === "function") {
+          try { window.turnstile.reset(widget); } catch (err) { /* widget not ready */ }
+        }
       }
     });
   }
