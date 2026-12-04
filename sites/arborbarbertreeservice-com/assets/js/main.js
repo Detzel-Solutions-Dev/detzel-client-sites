@@ -421,13 +421,12 @@ const REVIEW_LINKS = {
       '<div class="lightbox__bar"><span class="lightbox__count" aria-live="polite"></span>' +
       '<button type="button" class="lb-btn lb-close" aria-label="Close photo viewer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button></div>' +
       '<div class="lightbox__stage"><img class="lightbox__img" alt="" decoding="async"></div>' +
-      '<div class="lightbox__foot"><p class="lightbox__caption"></p><div class="lightbox__nav">' +
+      '<div class="lightbox__foot"><div class="lightbox__nav">' +
       '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>' +
       '<button type="button" class="lb-btn lb-next" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button></div></div>';
     document.body.appendChild(box);
     const img = $(".lightbox__img", box);
-    const cap = $(".lightbox__caption", box);
-    const cnt = $(".lightbox__count", box);
+      const cnt = $(".lightbox__count", box);
     const btnClose = $(".lb-close", box);
     const outside = $$("body > *:not(.lightbox):not(script):not(svg)");
     let index = 0;
@@ -440,7 +439,6 @@ const REVIEW_LINKS = {
       const swap = () => {
         img.src = t.dataset.full;
         img.alt = t.dataset.alt || "";
-        cap.textContent = t.dataset.caption || "";
         cnt.textContent = "Photo " + (index + 1) + " of " + triggers.length;
       };
       if (dir && isOpen && !prefersReduced()) {

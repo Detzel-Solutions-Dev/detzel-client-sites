@@ -741,7 +741,7 @@ html.menu-open .site-header { transform: none; }
 .lightbox__stage { position: relative; display: grid; place-items: center; padding: 0 var(--gutter); min-height: 0; overflow: hidden; touch-action: pan-y; }
 .lightbox__img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 2px; transition: opacity .3s ease, transform .45s var(--ease-out); }
 .lightbox__img.is-swapping { opacity: 0; transform: translateX(var(--swap-dir, 24px)); }
-.lightbox__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--gutter); padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.lightbox__foot { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 14px var(--gutter); padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
 .lightbox__caption { color: #c8cfdf; font-size: .95rem; max-width: 60ch; }
 .lb-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
