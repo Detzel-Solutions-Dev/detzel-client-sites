@@ -1,4 +1,5 @@
 {
   "_comment": "Only needed when a client's real domain does not match their folder name. Example line: \"bestroofs.com\": \"blue-ridge-roofing\"",
-  "example-only.invalid": "hello"
+  "example-only.invalid": "hello",
+  "abarbtree.com": "arborbarbertreeservice-com"
 }
