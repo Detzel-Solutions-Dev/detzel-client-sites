@@ -10,6 +10,8 @@
  *   "bestroofs.com": "blue-ridge-roofing"
  */
 import DOMAINS from "./domains.json";
+import { checkPause, isPausable } from "./pause.js";
+import { pausedResponse } from "./pause-page.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -36,6 +38,10 @@ export default {
     // ── Client's own domain ──
     const folder = folderFor(bareHost);
     if (!folder) return page(404, "Site not found", "This domain is not connected to a website yet.");
+
+    // Billing pause: only an exact "paused" record from the dashboard takes a site offline.
+    // Any error, timeout or unknown value serves the real site (fail open).
+    if (isPausable(host, previewHost) && await checkPause(env, host)) return pausedResponse();
 
     const target = new URL(request.url);
     target.pathname = `/${folder}${url.pathname}`;
