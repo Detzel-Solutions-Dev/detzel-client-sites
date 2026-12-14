@@ -3,7 +3,8 @@
   // Each client lives in its own folder: sites/<folder>/index.html
   // Preview:  https://sites.detzelsolutions.com/<folder>/
   // Live:     the client's own domain, once you add it under Settings → Domains & Routes
-  "name": "detzel-client-sites",
+  // The live Worker that holds the client domains. Deploys must land here.
+  "name": "detzel-client-sites-dev",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
   "observability": { "enabled": true },
@@ -16,8 +17,15 @@
     "not_found_handling": "none"
   },
 
+  // Every live domain this Worker serves is listed here so a deploy cannot drop it.
   "routes": [
-    { "pattern": "sites.detzelsolutions.com", "custom_domain": true }
+    { "pattern": "sites.detzelsolutions.com", "custom_domain": true },
+    { "pattern": "abarbtree.com", "custom_domain": true }
+  ],
+
+  // Pause state written by the billing system (dashboard). Read-only here, fails open.
+  "kv_namespaces": [
+    { "binding": "SITE_STATUS", "id": "89720b22a01c4743bebd7ff8a23ff9b3" }
   ],
 
   "vars": {
