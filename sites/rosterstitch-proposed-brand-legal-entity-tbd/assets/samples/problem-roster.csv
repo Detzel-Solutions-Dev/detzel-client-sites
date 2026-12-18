@@ -1,0 +1,15 @@
+Name,Number,Jersey Size,Shorts Size,Qty,Team,Notes
+Nora Bishop,9,M,M,1,Riverside Rockets,
+,10,L,L,1,Riverside Rockets,Name missing on order form
+Owen Stiles,,M,M,1,Riverside Rockets,
+Piper Vance,12,,S,1,Riverside Rockets,
+Quentin Ames,12,L,L,1,Riverside Rockets,
+Rhea Castillo,14,Medium-ish,M,1,Riverside Rockets,
+Sami Okoye,15,XL,XL,two,Riverside Rockets,
+Tara Lund,16,S,S,0,Riverside Rockets,
+Tara Lund,16,S,S,0,Riverside Rockets,
+Jon Whitfield,17,L,L,1,Riverside Rockets,
+John Whitfield,18,L,L,1,Riverside Rockets,
+"'=HYPERLINK(""http://example.invalid"",""Click"")",19,M,M,1,Riverside Rockets,Formula-looking text is shown as plain text
+<img src=x onerror=alert(1)>,20,M,M,1,Riverside Rockets,HTML-looking text is shown as plain text
+Uri Basset,3A,M,M,1,Riverside Rockets,

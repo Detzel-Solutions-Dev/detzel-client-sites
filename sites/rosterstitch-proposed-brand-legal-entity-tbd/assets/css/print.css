@@ -1,0 +1,41 @@
+/* Print layouts for reports and packing slips (loaded with media="print"). */
+@page letter { size: letter; margin: 14mm 12mm 16mm; }
+@page a4 { size: A4; margin: 14mm 12mm 16mm; }
+@page { margin: 14mm 12mm 16mm; }
+
+body.is-printing > *:not(.print-root) { display: none !important; }
+body:not(.is-printing) .print-root { display: none !important; }
+.print-root { display: block !important; color: #000; font: 10pt/1.4 Arial, Helvetica, sans-serif; }
+.print-root.paper-letter { page: letter; }
+.print-root.paper-a4 { page: a4; }
+.print-root * { animation: none !important; transition: none !important; }
+.pr-report, .pr-slip { break-after: page; }
+.pr-report:last-child, .pr-slip:last-child { break-after: auto; }
+.pr-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5pt solid #141719; padding-bottom: 6pt; margin-bottom: 10pt; }
+.pr-logo { height: 18pt; width: auto; max-width: 160pt; }
+.pr-company { font-size: 9pt; color: #444; }
+.print-root h1 { font-size: 18pt; letter-spacing: -.02em; margin: 0 0 4pt; }
+.pr-sub { color: #444; margin: 0 0 8pt; }
+.pr-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 16pt; margin: 0 0 10pt; font-size: 9pt; }
+.pr-meta div { display: flex; gap: 6pt; }
+.pr-meta dt { font-weight: 700; min-width: 80pt; color: #444; }
+.pr-meta dd { margin: 0; overflow-wrap: anywhere; }
+.pr-stats { display: grid; grid-template-columns: repeat(6, 1fr); border: .75pt solid #999; margin-bottom: 10pt; }
+.pr-stats div { padding: 4pt 6pt; border-right: .75pt solid #ccc; border-bottom: .75pt solid #ccc; }
+.pr-stats b { display: block; font: 700 13pt/1.1 "Courier New", monospace; }
+.pr-stats span { font-size: 7.5pt; color: #444; }
+.pr-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.pr-table thead { display: table-header-group; }
+.pr-table tr { break-inside: avoid; }
+.pr-table th { background: #141719 !important; color: #fff !important; text-align: left; padding: 4pt 5pt; font-size: 8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pr-table td { padding: 4pt 5pt; border-bottom: .5pt solid #bbb; vertical-align: top; overflow-wrap: anywhere; }
+.pr-table .mono { font-family: "Courier New", monospace; font-weight: 700; }
+.pr-table .num { text-align: right; }
+.pr-table tr.total td { font-weight: 700; border-top: 1pt solid #000; }
+.pr-note, .pr-empty { font-size: 8.5pt; color: #444; margin: 6pt 0 0; }
+.pr-foot { font-size: 7.5pt; color: #666; margin-top: 10pt; border-top: .5pt solid #ccc; padding-top: 4pt; }
+.pr-slip__top { display: flex; justify-content: space-between; align-items: baseline; }
+.pr-slip__num { font: 700 24pt/1 "Courier New", monospace; }
+.pr-box { font-size: 12pt; }
+.pr-sign { margin-top: 18pt; font-size: 10pt; }
+.pr-slip .pr-table { font-size: 10pt; }

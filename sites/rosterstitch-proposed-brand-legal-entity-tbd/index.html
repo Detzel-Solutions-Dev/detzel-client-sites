@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RosterStitch — Compare uniform rosters before production</title>
+  <meta name="description" content="Compare an original and revised team uniform roster and see changed jersey numbers, sizes, missing details and added or removed players before you print. Runs in your browser.">
+  <link rel="canonical" href="https://rosterstitch.pages.dev/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141719">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RosterStitch">
+  <meta property="og:title" content="RosterStitch — The coach sent a new file. What changed?">
+  <meta property="og:description" content="Compare two uniform rosters and spot changed numbers, sizes and missing players before production. Check twice. Print once.">
+  <meta property="og:url" content="https://rosterstitch.pages.dev/">
+  <meta property="og:image" content="https://rosterstitch.pages.dev/assets/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RosterStitch: Check twice. Print once.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RosterStitch — The coach sent a new file. What changed?">
+  <meta name="twitter:description" content="Compare two uniform rosters and spot changes before production.">
+  <meta name="twitter:image" content="https://rosterstitch.pages.dev/assets/images/social-card.png">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script src="./assets/js/boot.js"></script>
+  <script type="module" src="./assets/js/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "RosterStitch",
+        "url": "https://rosterstitch.pages.dev/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (runs in a modern web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Compares original and revised team uniform rosters and lists changed jersey numbers, sizes, missing details and added or removed players for review before production.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free interactive demo" }
+      },
+      { "@type": "Organization", "name": "RosterStitch", "url": "https://rosterstitch.pages.dev/", "logo": "https://rosterstitch.pages.dev/assets/icons/icon-512.png", "slogan": "Check twice. Print once." }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="site-header__brand" href="./" aria-label="RosterStitch home"><svg class="logo " viewBox="0 0 700 100" role="img" aria-label="RosterStitch" focusable="false"><path class="logo__check" d="M4 52L18 38 38 58 51 32H73L43 92Z"/><path class="logo__stitch" d="M55 24L63 8H85L77 24Z"/><path class="logo__word" transform="translate(99 -4)" d="M7.32,90.53L7.32,18.95L37.74,18.95C45.39,18.95 50.95,19.59 54.42,20.87C57.89,22.16 60.66,24.45 62.74,27.73C64.83,31.02 65.87,34.78 65.87,39.01C65.87,44.38 64.29,48.82 61.13,52.32C57.98,55.82 53.26,58.02 46.97,58.94C50.10,60.76 52.68,62.76 54.71,64.94C56.75,67.12 59.49,71.00 62.94,76.56L71.68,90.53L54.39,90.53L43.95,74.95C40.23,69.38 37.70,65.88 36.33,64.43C34.96,62.98 33.51,61.99 31.98,61.45C30.45,60.91 28.03,60.64 24.71,60.64L21.78,60.64L21.78,90.53ZM21.78,49.22L32.47,49.22C39.40,49.22 43.73,48.93 45.46,48.34C47.18,47.75 48.54,46.74 49.51,45.31C50.49,43.88 50.98,42.09 50.98,39.94C50.98,37.53 50.33,35.59 49.05,34.11C47.76,32.63 45.95,31.69 43.60,31.30C42.43,31.14 38.92,31.05 33.06,31.05L21.78,31.05ZM76.22,63.87C76.22,59.31 77.34,54.90 79.59,50.63C81.84,46.37 85.02,43.12 89.14,40.87C93.25,38.62 97.85,37.50 102.93,37.50C110.77,37.50 117.20,40.05 122.22,45.14C127.23,50.24 129.74,56.67 129.74,64.45C129.74,72.30 127.21,78.80 122.14,83.96C117.08,89.12 110.71,91.70 103.03,91.70C98.27,91.70 93.74,90.62 89.43,88.48C85.12,86.33 81.84,83.18 79.59,79.03C77.34,74.88 76.22,69.82 76.22,63.87ZM90.28,64.60C90.28,69.74 91.50,73.68 93.95,76.42C96.39,79.15 99.40,80.52 102.98,80.52C106.56,80.52 109.56,79.15 111.99,76.42C114.41,73.68 115.62,69.71 115.62,64.50C115.62,59.42 114.41,55.52 111.99,52.78C109.56,50.05 106.56,48.68 102.98,48.68C99.40,48.68 96.39,50.05 93.95,52.78C91.50,55.52 90.28,59.46 90.28,64.60ZM135.64,75.73L149.41,73.63C150.00,76.30 151.19,78.33 152.98,79.71C154.77,81.10 157.28,81.79 160.50,81.79C164.05,81.79 166.72,81.14 168.51,79.83C169.71,78.92 170.31,77.70 170.31,76.17C170.31,75.13 169.99,74.27 169.34,73.58C168.65,72.93 167.12,72.33 164.75,71.78C153.68,69.34 146.66,67.11 143.70,65.09C139.60,62.29 137.55,58.40 137.55,53.42C137.55,48.93 139.32,45.15 142.87,42.09C146.42,39.03 151.92,37.50 159.38,37.50C166.47,37.50 171.74,38.66 175.20,40.97C178.65,43.28 181.02,46.70 182.32,51.22L169.38,53.61C168.83,51.60 167.78,50.05 166.24,48.97C164.69,47.90 162.48,47.36 159.62,47.36C156.01,47.36 153.42,47.87 151.86,48.88C150.81,49.59 150.29,50.52 150.29,51.66C150.29,52.64 150.75,53.47 151.66,54.15C152.90,55.06 157.17,56.35 164.48,58.01C171.79,59.67 176.89,61.70 179.79,64.11C182.65,66.55 184.08,69.95 184.08,74.32C184.08,79.07 182.10,83.15 178.12,86.57C174.15,89.99 168.28,91.70 160.50,91.70C153.43,91.70 147.84,90.27 143.73,87.40C139.61,84.54 136.91,80.65 135.64,75.73ZM219.87,38.67L219.87,49.61L210.50,49.61L210.50,70.51C210.50,74.74 210.59,77.21 210.77,77.91C210.95,78.61 211.35,79.18 211.99,79.64C212.62,80.09 213.40,80.32 214.31,80.32C215.58,80.32 217.42,79.88 219.82,79.00L221.00,89.65C217.81,91.02 214.19,91.70 210.16,91.70C207.68,91.70 205.45,91.28 203.47,90.45C201.48,89.62 200.02,88.55 199.10,87.23C198.17,85.91 197.53,84.13 197.17,81.88C196.88,80.29 196.73,77.07 196.73,72.22L196.73,49.61L190.43,49.61L190.43,38.67L196.73,38.67L196.73,28.37L210.50,20.36L210.50,38.67ZM259.42,74.02L273.10,76.32C271.34,81.33 268.56,85.15 264.77,87.77C260.98,90.39 256.23,91.70 250.54,91.70C241.52,91.70 234.85,88.75 230.52,82.86C227.10,78.14 225.39,72.18 225.39,64.99C225.39,56.40 227.64,49.67 232.13,44.80C236.62,39.93 242.30,37.50 249.17,37.50C256.88,37.50 262.97,40.05 267.43,45.14C271.89,50.24 274.02,58.04 273.83,68.55L239.45,68.55C239.55,72.62 240.66,75.79 242.77,78.05C244.89,80.31 247.53,81.45 250.68,81.45C252.83,81.45 254.64,80.86 256.10,79.69C257.57,78.52 258.68,76.63 259.42,74.02ZM260.21,60.16C260.11,56.18 259.08,53.17 257.13,51.10C255.18,49.03 252.80,48.00 250.00,48.00C247.01,48.00 244.53,49.09 242.58,51.27C240.62,53.45 239.66,56.41 239.70,60.16ZM298.14,90.53L284.42,90.53L284.42,38.67L297.17,38.67L297.17,46.04C299.35,42.56 301.31,40.27 303.05,39.16C304.79,38.05 306.77,37.50 308.98,37.50C312.11,37.50 315.12,38.36 318.02,40.09L313.77,52.05C311.46,50.55 309.31,49.80 307.32,49.80C305.40,49.80 303.78,50.33 302.44,51.39C301.11,52.45 300.06,54.36 299.29,57.13C298.53,59.90 298.14,65.69 298.14,74.51ZM320.36,67.24L334.42,65.87C335.27,70.59 336.99,74.06 339.58,76.27C342.16,78.48 345.65,79.59 350.05,79.59C354.70,79.59 358.21,78.61 360.57,76.64C362.93,74.67 364.11,72.36 364.11,69.73C364.11,68.03 363.61,66.59 362.62,65.41C361.63,64.22 359.90,63.18 357.42,62.30C355.73,61.72 351.87,60.68 345.85,59.18C338.10,57.26 332.67,54.90 329.54,52.10C325.15,48.16 322.95,43.36 322.95,37.70C322.95,34.05 323.98,30.64 326.05,27.47C328.12,24.29 331.10,21.88 334.99,20.21C338.88,18.55 343.57,17.72 349.07,17.72C358.06,17.72 364.82,19.69 369.36,23.63C373.90,27.57 376.29,32.83 376.51,39.40L362.06,40.04C361.44,36.36 360.12,33.72 358.08,32.10C356.05,30.49 352.99,29.69 348.93,29.69C344.73,29.69 341.44,30.55 339.06,32.28C337.53,33.38 336.77,34.86 336.77,36.72C336.77,38.41 337.48,39.86 338.92,41.06C340.74,42.59 345.17,44.19 352.20,45.85C359.23,47.51 364.43,49.23 367.80,51.00C371.17,52.78 373.80,55.20 375.71,58.28C377.61,61.35 378.56,65.15 378.56,69.68C378.56,73.78 377.43,77.62 375.15,81.20C372.87,84.78 369.65,87.44 365.48,89.18C361.31,90.93 356.12,91.80 349.90,91.80C340.85,91.80 333.90,89.71 329.05,85.52C324.20,81.34 321.31,75.24 320.36,67.24ZM414.40,38.67L414.40,49.61L405.03,49.61L405.03,70.51C405.03,74.74 405.12,77.21 405.30,77.91C405.48,78.61 405.88,79.18 406.52,79.64C407.15,80.09 407.93,80.32 408.84,80.32C410.11,80.32 411.95,79.88 414.36,79.00L415.53,89.65C412.34,91.02 408.72,91.70 404.69,91.70C402.21,91.70 399.98,91.28 398.00,90.45C396.01,89.62 394.56,88.55 393.63,87.23C392.70,85.91 392.06,84.13 391.70,81.88C391.41,80.29 391.26,77.07 391.26,72.22L391.26,49.61L384.96,49.61L384.96,38.67L391.26,38.67L391.26,28.37L405.03,20.36L405.03,38.67ZM423.93,31.64L423.93,18.95L437.65,18.95L437.65,31.64ZM423.93,90.53L423.93,38.67L437.65,38.67L437.65,90.53ZM475.49,38.67L475.49,49.61L466.11,49.61L466.11,70.51C466.11,74.74 466.20,77.21 466.38,77.91C466.56,78.61 466.97,79.18 467.60,79.64C468.24,80.09 469.01,80.32 469.92,80.32C471.19,80.32 473.03,79.88 475.44,79.00L476.61,89.65C473.42,91.02 469.81,91.70 465.77,91.70C463.30,91.70 461.07,91.28 459.08,90.45C457.10,89.62 455.64,88.55 454.71,87.23C453.78,85.91 453.14,84.13 452.78,81.88C452.49,80.29 452.34,77.07 452.34,72.22L452.34,49.61L446.04,49.61L446.04,38.67L452.34,38.67L452.34,28.37L466.11,20.36L466.11,38.67ZM530.22,54.00L516.70,56.45C516.24,53.74 515.21,51.71 513.60,50.34C511.99,48.97 509.90,48.29 507.32,48.29C503.91,48.29 501.18,49.47 499.15,51.83C497.11,54.19 496.09,58.14 496.09,63.67C496.09,69.82 497.13,74.17 499.19,76.71C501.26,79.25 504.04,80.52 507.52,80.52C510.12,80.52 512.26,79.78 513.92,78.30C515.58,76.81 516.75,74.27 517.43,70.65L530.91,72.95C529.51,79.13 526.82,83.81 522.85,86.96C518.88,90.12 513.56,91.70 506.88,91.70C499.30,91.70 493.25,89.31 488.75,84.52C484.24,79.74 481.98,73.11 481.98,64.65C481.98,56.09 484.24,49.42 488.77,44.65C493.29,39.88 499.41,37.50 507.13,37.50C513.44,37.50 518.47,38.86 522.19,41.58C525.92,44.30 528.60,48.44 530.22,54.00ZM554.30,18.95L554.30,45.26C558.72,40.09 564.01,37.50 570.17,37.50C573.32,37.50 576.17,38.09 578.71,39.26C581.25,40.43 583.16,41.93 584.45,43.75C585.73,45.57 586.61,47.59 587.08,49.80C587.56,52.02 587.79,55.45 587.79,60.11L587.79,90.53L574.07,90.53L574.07,63.13C574.07,57.70 573.81,54.25 573.29,52.78C572.77,51.32 571.85,50.15 570.53,49.29C569.21,48.43 567.56,48.00 565.58,48.00C563.30,48.00 561.26,48.55 559.47,49.66C557.68,50.76 556.37,52.43 555.54,54.66C554.71,56.89 554.30,60.19 554.30,64.55L554.30,90.53L540.58,90.53L540.58,18.95Z"/></svg></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="./#how-it-works">How it works</a></li>
+        <li><a class="site-nav__link" href="./#features">Features</a></li>
+        <li><a class="site-nav__link" href="./pricing/">Pricing</a></li>
+        <li><a class="site-nav__link" href="./contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm site-header__cta" href="./app/"><span>Compare rosters</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="sr-only" data-menu-label>Open menu</span>
+      <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="mobile-menu__inner wrap" aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        <li><a href="./#how-it-works">How it works</a></li>
+        <li><a href="./#features">Features</a></li>
+        <li><a href="./pricing/">Pricing</a></li>
+        <li><a href="./contact/">Contact</a></li>
+      </ul>
+      <a class="btn btn--primary btn--block" href="./app/"><span>Compare rosters</span></a>
+      <p class="mobile-menu__tag mono">Check twice. Print once.</p>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title" data-hero>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero-fade hero-fade--4">Uniform order checks for team apparel shops</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line reveal-line"><span>The coach sent</span></span>
+          <span class="line reveal-line"><span>a new file.</span></span>
+          <span class="line reveal-line"><span>What changed<span class="q">?</span></span></span>
+        </h1>
+        <p class="hero__lead hero-fade hero-fade--1">Compare two uniform rosters and spot changed jersey numbers, sizes, missing players and other important revisions before production.</p>
+        <div class="hero__actions hero-fade hero-fade--2">
+          <a class="btn btn--primary" href="./app/#/compare"><span>Compare rosters</span><svg class="icon icon--arrow" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="./app/#/compare?sample=basketball"><span>Try sample order</span></a>
+        </div>
+        <p class="hero__sign hero-fade hero-fade--3"><span class="stitch-mark" aria-hidden="true"></span>Check twice. Print once.</p>
+      </div>
+
+      <div class="hero__demo hero-fade hero-fade--3">
+        <div class="order-card" data-hero-card>
+          <div class="order-card__bar">
+            <span>Sample order / Harbor City Hawks 16U</span>
+            <span class="tag">Sample data</span>
+          </div>
+          <div class="order-card__files">
+            <div class="file"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-sheet"/></svg><span>basketball-original.csv<small data-hero-orig-count>16 records</small></span></div>
+            <span class="vs" aria-hidden="true">→</span>
+            <div class="file"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-sheet"/></svg><span>basketball-revised.csv<small data-hero-upd-count>16 records</small></span></div>
+          </div>
+          <table class="change-table">
+            <caption class="sr-only">Sample changes found between the original and revised roster</caption>
+            <thead><tr><th scope="col">Player</th><th scope="col">Field</th><th scope="col">Original</th><th scope="col">Updated</th></tr></thead>
+            <tbody data-hero-rows>
+              <tr><td class="player">Morgan Ellis<span class="field-inline sr-only">Jersey number</span></td><td>Jersey number</td><td><span class="val val--old">07</span></td><td><span class="val val--new">17</span></td></tr>
+              <tr><td class="player">Taylor Brooks<span class="field-inline sr-only">Jersey size</span></td><td>Jersey size</td><td><span class="val val--old">M</span></td><td><span class="val val--new">XL</span></td></tr>
+              <tr><td class="player">Jordan Price<span class="field-inline sr-only">Shorts size</span></td><td>Shorts size</td><td><span class="val val--old">L</span></td><td><span class="val val--new val--missing">Missing</span></td></tr>
+            </tbody>
+          </table>
+          <div class="order-card__foot">
+            <p class="order-card__note">Same player count. Different order. <span data-hero-summary>Numbers, sizes and players changed between versions.</span></p>
+            <a class="text-link" href="./app/#/compare?sample=basketball"><span data-hero-count>Review all changes</span> <svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <p class="demo-caption"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-info"/></svg><span>Fictional sample roster. <span data-hero-engine>These results are calculated by the same comparison engine you use in the app.</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHOTO BAND ============ -->
+  <section class="photo-band" aria-labelledby="zeros-title">
+    <div class="photo-band__media reveal-mask" data-reveal>
+      <picture>
+        <source srcset="./assets/images/jersey-07-mesh.webp" type="image/webp">
+        <img src="./assets/images/jersey-07-mesh.jpg" alt="Close-up of a stitched number 07 on a black mesh jersey" width="734" height="420" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="photo-band__copy">
+      <h2 class="sr-only" id="zeros-title">Leading zeros are kept</h2>
+      <p class="photo-band__big" aria-hidden="true">07<span class="ne">≠</span>7</p>
+      <p>A “07” is a different garment from a “7”. RosterStitch keeps the value exactly as the order says and tells you when it changes.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="section section--ink" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>The problem</p>
+        <h2 class="section__title reveal" data-reveal id="problem-title">One revised spreadsheet can change an entire order.</h2>
+        <p class="section__intro reveal" data-reveal>The player count can stay the same while numbers, sizes and names move underneath it. Finding that by eye takes time, and a missed line becomes a reprint.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-compare reveal" data-reveal>
+          <div class="problem-panel">
+            <div class="problem-panel__label"><h3>Reading two files</h3><span>Line by line</span></div>
+            <div class="mini-sheets" aria-hidden="true" data-mini-sheets>
+              <div class="mini-sheet"><div class="mini-sheet__title"><span>original.csv</span><span>16 rows</span></div><table><tbody>
+                <tr><td>Morgan Ellis</td><td>07</td><td>M</td><td>M</td></tr><tr><td>Taylor Brooks</td><td>12</td><td>M</td><td>L</td></tr><tr><td>Jordan Price</td><td>23</td><td>L</td><td>L</td></tr><tr><td>Casey Nguyen</td><td>04</td><td>S</td><td>S</td></tr><tr><td>Riley Ortiz</td><td>15</td><td>XL</td><td>XL</td></tr><tr><td>Avery Coleman</td><td>3</td><td>L</td><td>L</td></tr><tr><td>Quinn Harper</td><td>10</td><td>M</td><td>M</td></tr><tr><td>Devon Walsh</td><td>21</td><td>XL</td><td>2XL</td></tr><tr><td>Sam Rivera</td><td>5</td><td>S</td><td>S</td></tr><tr><td>Sam Rivera</td><td>32</td><td>L</td><td>L</td></tr>
+              </tbody></table></div>
+              <div class="mini-sheet"><div class="mini-sheet__title"><span>revised.csv</span><span>16 rows</span></div><table><tbody>
+                <tr><td>Emerson Shaw</td><td>2</td><td>S</td><td>M</td></tr><tr><td>Sam Rivera</td><td>32</td><td>L</td><td>L</td></tr><tr><td>Rowan Pierce</td><td>21</td><td>M</td><td>M</td></tr><tr><td>Parker Lindqvist</td><td>33</td><td>L</td><td>XL</td></tr><tr><td>Avery Coleman</td><td>3</td><td>L</td><td>L</td></tr><tr><td>Taylor Brooks</td><td>12</td><td>XL</td><td>L</td></tr><tr><td>Katelyn Moore</td><td>11</td><td>S</td><td>S</td></tr><tr><td>Reese Delgado</td><td>14</td><td>M</td><td>M</td></tr><tr><td>Morgan Ellis</td><td>17</td><td>M</td><td>M</td></tr><tr><td>Quinn Harper</td><td>10</td><td>M</td><td>M</td></tr>
+              </tbody></table></div>
+            </div>
+          </div>
+          <div class="problem-panel">
+            <div class="problem-panel__label"><h3>Reading one list</h3><span data-problem-count>Changes only</span></div>
+            <ul class="change-list" data-problem-list>
+              <li><span class="who">Morgan Ellis</span><span class="what">Jersey number</span><span class="delta">07 → <b>17</b></span></li>
+              <li><span class="who">Reese Delgado</span><span class="what">Swapped numbers</span><span class="delta">8 → <b>14</b></span></li>
+              <li><span class="who">Hayden Brooks</span><span class="what">Swapped numbers</span><span class="delta">14 → <b>8</b></span></li>
+              <li><span class="who">Taylor Brooks</span><span class="what">Jersey size</span><span class="delta">M → <b>XL</b></span></li>
+              <li><span class="who">Jordan Price</span><span class="what">Shorts size</span><span class="delta">L → <b>Missing</b></span></li>
+              <li><span class="who">Rowan Pierce</span><span class="what">Added · #21 already used</span><span class="delta"><b>New</b></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="problem-examples stagger" data-reveal>
+          <div class="problem-example"><h3>Same total, swapped numbers</h3><p>Two players trade numbers. The roster still has 16 names, so the count check passes.</p></div>
+          <div class="problem-example"><h3>A blank where a size was</h3><p>A shorts size disappears in the revision. Nobody notices until the bag is packed.</p></div>
+          <div class="problem-example"><h3>A spelling fix that looks like a new player</h3><p>“Kaitlyn” becomes “Katelyn”. Is that a correction or a different athlete? A person should decide.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>How it works</p>
+        <h2 class="section__title reveal" data-reveal id="how-title">Two files in. One list of changes out.</h2>
+        <p class="section__intro reveal" data-reveal>Works with the spreadsheets you already receive. Columns can be named differently and rows can be in any order.</p>
+      </div>
+      <ol class="steps" data-reveal data-steps>
+        <li class="steps__thread" aria-hidden="true"></li>
+        <li class="step reveal" data-reveal>
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3>Upload your original production roster.</h3>
+          <p>CSV, TSV or Excel. Pick the worksheet and header row if the file has more than one.</p>
+          <div class="step__art" aria-hidden="true"><div class="step__drop"><svg class="icon"><use href="./assets/icons/sprite.svg#i-upload"/></svg><b>original.xlsx</b><span>Sheet: Varsity · 16 rows</span></div></div>
+        </li>
+        <li class="step reveal" data-reveal>
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3>Upload the revised roster.</h3>
+          <p>RosterStitch maps “No.”, “#” and “Jersey Number” to the same field. You can change any mapping.</p>
+          <div class="step__art" aria-hidden="true"><div class="step__drop"><svg class="icon"><use href="./assets/icons/sprite.svg#i-upload"/></svg><b>revised.csv</b><span>“No.” → Jersey number</span></div></div>
+        </li>
+        <li class="step reveal" data-reveal>
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3>Review changes and potential issues.</h3>
+          <p>Confirm, flag or ignore each change. Unclear matches wait for you instead of being guessed.</p>
+          <div class="step__art" aria-hidden="true"><div class="row"><b>Ellis</b><span>07 → <span class="chg">17</span></span></div><div class="row"><b>Brooks</b><span>M → <span class="chg">XL</span></span></div><div class="row"><b>Price</b><span>L → <span class="chg">—</span></span></div></div>
+        </li>
+        <li class="step reveal" data-reveal>
+          <span class="step__num" aria-hidden="true">04</span>
+          <h3>Export the confirmed production report.</h3>
+          <p>PDF, Excel or CSV, plus size counts and packing lists for the floor.</p>
+          <div class="step__art doc-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WALKTHROUGH ============ -->
+  <section class="section section--paper section--rule" aria-labelledby="walk-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>Product walkthrough</p>
+        <h2 class="section__title reveal" data-reveal id="walk-title">See the sample order move from file to report.</h2>
+        <p class="section__intro reveal" data-reveal>Every table below is produced live in your browser from two fictional spreadsheets.</p>
+      </div>
+      <div class="walk" data-walk>
+        <div class="walk__tabs" role="tablist" aria-label="Walkthrough steps">
+          <button class="walk__tab" role="tab" id="walk-tab-1" aria-controls="walk-panel-1" aria-selected="true" tabindex="0"><span class="n">01</span><span><strong>Original</strong><span class="d">The roster the coach approved first.</span></span></button>
+          <button class="walk__tab" role="tab" id="walk-tab-2" aria-controls="walk-panel-2" aria-selected="false" tabindex="-1"><span class="n">02</span><span><strong>Revised</strong><span class="d">New headers, new order, a few edits.</span></span></button>
+          <button class="walk__tab" role="tab" id="walk-tab-3" aria-controls="walk-panel-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span><strong>Differences</strong><span class="d">What actually changed, by player.</span></span></button>
+          <button class="walk__tab" role="tab" id="walk-tab-4" aria-controls="walk-panel-4" aria-selected="false" tabindex="-1"><span class="n">04</span><span><strong>Report</strong><span class="d">A summary ready for production.</span></span></button>
+        </div>
+        <div class="walk__stage">
+          <div class="walk__panel" role="tabpanel" id="walk-panel-1" aria-labelledby="walk-tab-1" tabindex="0">
+            <div class="walk__head"><span>basketball-original.csv</span><span data-walk-meta="1">Sample data</span></div>
+            <div class="walk__scroll" data-walk-body="1"><p class="report-doc">Loading the sample roster…</p></div>
+            <div class="walk__foot"><span class="muted">Columns: Name, Number, Jersey Size, Shorts Size, Qty, Team</span><button class="btn btn--sm btn--ghost walk__next" type="button" data-walk-next="2"><span>Next: revised file</span></button></div>
+          </div>
+          <div class="walk__panel" role="tabpanel" id="walk-panel-2" aria-labelledby="walk-tab-2" tabindex="0" hidden>
+            <div class="walk__head"><span>basketball-revised.csv</span><span data-walk-meta="2">Sample data</span></div>
+            <div class="walk__scroll" data-walk-body="2"></div>
+            <div class="walk__foot"><span class="muted">Different headers and row order. Highlighted cells changed.</span><button class="btn btn--sm btn--ghost walk__next" type="button" data-walk-next="3"><span>Next: differences</span></button></div>
+          </div>
+          <div class="walk__panel" role="tabpanel" id="walk-panel-3" aria-labelledby="walk-tab-3" tabindex="0" hidden>
+            <div class="walk__head"><span>Detected differences</span><span data-walk-meta="3"></span></div>
+            <div class="walk__scroll" data-walk-body="3"></div>
+            <div class="walk__foot"><span class="muted">Possible spelling matches are suggested, never merged automatically.</span><button class="btn btn--sm btn--ghost walk__next" type="button" data-walk-next="4"><span>Next: report</span></button></div>
+          </div>
+          <div class="walk__panel" role="tabpanel" id="walk-panel-4" aria-labelledby="walk-tab-4" tabindex="0" hidden>
+            <div class="walk__head"><span>Comparison report</span><span>Preview</span></div>
+            <div data-walk-body="4"></div>
+            <div class="walk__foot"><span class="muted">Export as PDF, Excel or CSV from the app.</span><a class="btn btn--sm btn--primary walk__next" href="./app/#/compare?sample=basketball"><span>Open this order in the app</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>Features</p>
+        <h2 class="section__title reveal" data-reveal id="features-title">Built for the last check before the press.</h2>
+        <p class="section__intro reveal" data-reveal>Everything listed here works in the current version. Open any line to see an example.</p>
+      </div>
+      <div class="features">
+        <ul class="feature-list stagger" data-reveal data-features>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-1"><span class="feature__code">01</span><span class="feature__name">Roster comparison</span><span class="feature__short">Original vs revised, matched by player, not by row.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-1"><div><div class="feature__inner"><p>Rows can be in any order and columns can have different names. Each player is matched using a player ID, then name and team, and every match says why it was made.</p>
+              <div class="feature__demo"><table><thead><tr><th>Player</th><th>Matched by</th></tr></thead><tbody><tr><td>Morgan Ellis</td><td>Unique name and team</td></tr><tr><td>RV1012 Esposito</td><td>Exact player ID</td></tr><tr><td>Katelyn Moore</td><td class="chg">Possible spelling correction — review</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-2"><span class="feature__code">02</span><span class="feature__name">Jersey number verification</span><span class="feature__short">Changes, swaps, formats and leading zeros.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-2"><div><div class="feature__inner"><p>Number changes are listed with both values. Two players who traded numbers are linked together. “07” stays different from “7” unless you choose otherwise in settings.</p>
+              <div class="feature__demo"><table><thead><tr><th>Player</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Reese Delgado</td><td>8</td><td class="chg">14 · swapped</td></tr><tr><td>Hayden Brooks</td><td>14</td><td class="chg">8 · swapped</td></tr><tr><td>Casey Nguyen</td><td>04</td><td class="chg">4</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-3"><span class="feature__code">03</span><span class="feature__name">Size changes</span><span class="feature__short">Jersey and shorts sizes, including custom labels.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-3"><div><div class="feature__inner"><p>Sizes are compared without caring about capitals or spacing. Labels like “Youth L (14-16)” are kept exactly as written; you can define your own allowed size list.</p>
+              <div class="feature__demo"><table><thead><tr><th>Player</th><th>Field</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Taylor Brooks</td><td>Jersey</td><td>M</td><td class="chg">XL</td></tr><tr><td>Rhea Castillo</td><td>Jersey</td><td>—</td><td class="chg">Medium-ish · not standard</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-4"><span class="feature__code">04</span><span class="feature__name">Duplicate detection</span><span class="feature__short">Repeated numbers, players and identical rows.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-4"><div><div class="feature__inner"><p>Duplicate numbers are checked within a team, a team and division, or the whole order — your choice. Players with the same name are never merged without you.</p>
+              <div class="feature__demo"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>#21 Hawks 16U</td><td class="minus">Critical · 2 players</td></tr><tr><td>#6 U10 Red</td><td class="minus">Critical · 2 players</td></tr><tr><td>#1 across teams</td><td>Allowed by team rule</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-5"><span class="feature__code">05</span><span class="feature__name">Missing information</span><span class="feature__short">Blank names, numbers, sizes and quantities.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-5"><div><div class="feature__inner"><p>Choose which fields are required. A value that was filled in and is now blank is called out separately from a value that was simply changed.</p>
+              <div class="feature__demo"><table><thead><tr><th>Player</th><th>Problem</th></tr></thead><tbody><tr><td>Jordan Price</td><td class="minus">Shorts size now blank</td></tr><tr><td>Row 3</td><td class="minus">Player name is blank</td></tr><tr><td>Sami Okoye</td><td class="minus">Quantity “two” is not a number</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-6"><span class="feature__code">06</span><span class="feature__name">Player additions and removals</span><span class="feature__short">Even when the total does not change.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-6"><div><div class="feature__inner"><p>Players who appear in only one version are listed as added or removed, with their source row numbers so you can find them in the spreadsheet.</p>
+              <div class="feature__demo"><table><thead><tr><th>Player</th><th>Status</th><th>Row</th></tr></thead><tbody><tr><td>Rowan Pierce</td><td class="plus">+ Added</td><td>4</td></tr><tr><td>Jamie Okafor</td><td class="minus">− Removed</td><td>13</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-7"><span class="feature__code">07</span><span class="feature__name">Custom column mapping</span><span class="feature__short">Your headers, your layout, saved as presets.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-7"><div><div class="feature__inner"><p>Common header names are recognized automatically. Uncertain columns are never assigned silently. Combine first and last names, compare your own custom columns and save the mapping for next time.</p>
+              <div class="feature__demo"><table><thead><tr><th>Your header</th><th>Mapped to</th></tr></thead><tbody><tr><td>Athlete</td><td>Player name</td></tr><tr><td>Uniform Number</td><td>Jersey number</td></tr><tr><td>Bottom Size</td><td>Shorts size</td></tr><tr><td>Patch</td><td class="chg">Custom field</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-8"><span class="feature__code">08</span><span class="feature__name">Production reports</span><span class="feature__short">PDF, Excel and CSV with size counts.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-8"><div><div class="feature__inner"><p>Export the full comparison, unresolved issues only, the updated production roster or size totals. Jersey numbers stay text so leading zeros survive. Letter and A4.</p>
+              <div class="feature__demo"><table><thead><tr><th>Size</th><th>Original</th><th>Revised</th><th>Diff</th></tr></thead><tbody><tr><td>M</td><td>6</td><td>5</td><td class="minus">−1</td></tr><tr><td>L</td><td>4</td><td>3</td><td class="minus">−1</td></tr><tr><td>XL</td><td>2</td><td>3</td><td class="plus">+1</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-9"><span class="feature__code">09</span><span class="feature__name">Packing lists</span><span class="feature__short">Slips by player, team, order, number or garment.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-9"><div><div class="feature__inner"><p>Print individual packing slips with a checklist, export the full list, and tick items off as they are packed. Progress counts real items in a saved project.</p>
+              <div class="feature__demo"><table><thead><tr><th>Slip</th><th>Items</th><th>Packed</th></tr></thead><tbody><tr><td>Morgan Ellis #17</td><td>1</td><td class="plus">✓ Done</td></tr><tr><td>Devon Walsh #21</td><td>2</td><td>1 of 2</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-10"><span class="feature__code">10</span><span class="feature__name">Version history</span><span class="feature__short">Save revisions, compare them, restore one.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-10"><div><div class="feature__inner"><p>Save an order as a project on this device. Each saved revision keeps its files, mapping and review decisions, so you can compare revision 2 with revision 4 later.</p>
+              <div class="feature__demo"><table><thead><tr><th>Revision</th><th>Saved</th><th>Changes</th></tr></thead><tbody><tr><td>Rev 3</td><td>Today</td><td>8 changes</td></tr><tr><td>Rev 2</td><td>Mar 2</td><td>3 changes</td></tr></tbody></table></div></div></div></div>
+          </li>
+          <li class="feature">
+            <button class="feature__toggle" type="button" aria-expanded="false" aria-controls="ft-11"><span class="feature__code">11</span><span class="feature__name">Vendor order reconciliation</span><span class="feature__short">Your approved order vs the factory’s file.</span><span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></span></button>
+            <div class="feature__body" id="ft-11"><div><div class="feature__inner"><p>Check a supplier confirmation player by player, or by SKU, size and quantity when that is all the supplier sends. The report says which checks were possible.</p>
+              <div class="feature__demo"><table><thead><tr><th>Item</th><th>Approved</th><th>Vendor</th></tr></thead><tbody><tr><td>SB-JSY-100 · 2XL</td><td>0</td><td class="minus">1 · extra</td></tr><tr><td>SB-JSY-100 · M</td><td>2</td><td class="minus">1 · short</td></tr></tbody></table></div></div></div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIENCE ============ -->
+  <section class="section section--rule" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>Who it’s for</p>
+        <h2 class="section__title reveal" data-reveal id="who-title">For the shops that print, stitch and ship team orders.</h2>
+      </div>
+      <div class="audience">
+        <figure class="audience__media reveal-mask" data-reveal>
+          <picture>
+            <source srcset="./assets/images/screen-print-bench.webp" type="image/webp">
+            <img src="./assets/images/screen-print-bench.jpg" alt="Hands smoothing a cream basketball jersey with a black number 07 beside an orange screen printing frame" width="656" height="466" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Inside the shop</figcaption>
+        </figure>
+        <ul class="audience__list stagger" data-reveal>
+          <li><h3>Screen printers</h3><p>Catch a changed number before the screen is burned and the ink is on the shirt.</p></li>
+          <li><h3>Embroidery businesses</h3><p>Confirm every name on garment and spelling before thread time is spent.</p></li>
+          <li><h3>Team apparel suppliers</h3><p>Reconcile a coach’s revision with what you already ordered from the vendor.</p></li>
+          <li><h3>Uniform manufacturers</h3><p>Turn a revised roster into size counts and a confirmed production list.</p></li>
+          <li><h3>Sublimation businesses</h3><p>Check names, numbers and sizes before artwork files are built for every player.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="section section--ink" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>Privacy</p>
+        <h2 class="section__title reveal" data-reveal id="privacy-title">Rosters stay in your browser.</h2>
+        <p class="section__intro reveal" data-reveal>Rosters often hold the names of young athletes. RosterStitch reads and compares them on your own device.</p>
+      </div>
+      <div class="privacy-grid">
+        <div class="privacy-diagram reveal" data-reveal>
+          <span class="privacy-diagram__label">Your computer</span>
+          <div class="flow">
+            <div class="flow__node"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-sheet"/></svg>Roster files</div>
+            <svg class="icon flow__arrow" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"/></svg>
+            <div class="flow__node flow__node--engine"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-columns"/></svg>Comparison in the browser</div>
+            <svg class="icon flow__arrow" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"/></svg>
+            <div class="flow__node"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-report"/></svg>Results and exports</div>
+          </div>
+          <p class="privacy-server"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-server"/></svg><span><s>Upload to a server</s> — roster contents are not sent to RosterStitch, an AI service or analytics.</span></p>
+        </div>
+        <div class="privacy-copy">
+          <ul class="privacy-points stagger" data-reveal>
+            <li><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-monitor"/></svg><span><strong>Temporary by default</strong>Close the tab and the comparison is gone, unless you choose to save it.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-save"/></svg><span><strong>Saving is local</strong>Saved projects live in this browser on this device. Clearing browser data removes them.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-lock"/></svg><span><strong>Sharing is your decision</strong>Customer review links are encrypted with a passphrase you share separately. You preview exactly what is included.</span></li>
+          </ul>
+          <p class="privacy-more"><a class="text-link" href="./privacy/">How data is handled</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING PREVIEW ============ -->
+  <section class="section" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow reveal" data-reveal>Pricing</p>
+        <h2 class="section__title reveal" data-reveal id="pricing-title">Try it free. Founding shops pay less.</h2>
+        <p class="section__intro reveal" data-reveal><a class="text-link" href="./pricing/">See full pricing details</a></p>
+      </div>
+      <div class="plans reveal" data-reveal>
+
+      <article class="plan" aria-labelledby="plan-demo">
+        <header class="plan__head">
+          <h3 class="plan__name" id="plan-demo">Free demo</h3>
+          
+        </header>
+        <p class="plan__price"><span class="plan__amount">$0</span></p>
+        <p class="plan__summary">Try the full comparison tool with fictional sample rosters or your own files.</p>
+        
+        <a class="btn btn--ghost plan__cta" href="./app/#/compare?sample=basketball">Try sample order</a>
+      </article>
+
+      <article class="plan plan--highlight" aria-labelledby="plan-founding">
+        <header class="plan__head">
+          <h3 class="plan__name" id="plan-founding">Founding customer</h3>
+          <span class="tag">Early access</span>
+        </header>
+        <p class="plan__price"><span class="plan__amount">$29</span><span class="plan__period">per month, proposed</span></p>
+        <p class="plan__summary">Introductory price for the first shops that help shape RosterStitch.</p>
+        
+        <a class="btn btn--primary plan__cta" href="./contact/?interest=early-access">Join early access</a>
+      </article>
+
+      <article class="plan" aria-labelledby="plan-standard">
+        <header class="plan__head">
+          <h3 class="plan__name" id="plan-standard">Standard</h3>
+          
+        </header>
+        <p class="plan__price"><span class="plan__amount">$49</span><span class="plan__period">per month, proposed</span></p>
+        <p class="plan__summary">The planned price for shops that join after the founding period.</p>
+        
+        <a class="btn btn--ghost plan__cta" href="./contact/?interest=standard">Ask about Standard</a>
+      </article>
+      </div>
+      <div class="pricing-note"><svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-info"/></svg><p>Proposed pricing. Paid plans are not on sale yet: join early access and we will contact you before anything is billed.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--paper section--rule" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="faq__head">
+        <p class="eyebrow">Questions</p>
+        <h2 class="section__title" id="faq-title">Straight answers.</h2>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item"><summary>What file formats work with RosterStitch?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>CSV, TSV and tab-delimited text, Excel workbooks (.xlsx, .xlsm and older .xls) and OpenDocument spreadsheets (.ods). You can also paste rows copied from a spreadsheet. Password-protected workbooks need the password removed first.</p></div></details>
+        <details class="faq__item"><summary>Can I use my existing spreadsheet format?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Yes. RosterStitch recognizes common headers such as “Player”, “#”, “No.”, “Top Size” and “Qty”. You choose the worksheet and header row, and any column it does not recognize is compared as a custom field unless you tell it to ignore that column.</p></div></details>
+        <details class="faq__item"><summary>What happens if the columns are different?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Each file gets its own column mapping, so “Jersey Number” in one file and “No.” in the other are compared as the same field. If a header is unclear, RosterStitch asks instead of guessing. A field that exists in only one file is listed so you know it was not compared.</p></div></details>
+        <details class="faq__item"><summary>Can I compare sheets with different row orders?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Yes. Records are matched by player ID when both files have one, otherwise by player name within the team. Row position is never used to decide who is who.</p></div></details>
+        <details class="faq__item"><summary>What if a player changes their jersey number?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>The player is still matched by name or ID, and the number change is listed with the old and new value. If two players traded numbers, both changes are linked so you can see it was a swap.</p></div></details>
+        <details class="faq__item"><summary>Can I export the results?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Yes: a printable report, PDF, CSV and Excel files, an updated production roster, missing-information and duplicate-number reports, size totals, unresolved issues only, packing slips and a full packing list.</p></div></details>
+        <details class="faq__item"><summary>Where is my information stored?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Files are read and compared inside your browser and are not uploaded. Nothing is kept after you close the page unless you save a project, which stores it in this browser on this device. You can delete saved data at any time in Settings.</p></div></details>
+        <details class="faq__item"><summary>Do I need an account?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>No. The current version runs without an account or login.</p></div></details>
+        <details class="faq__item"><summary>Can I try it before subscribing?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>Yes. The full tool is free to use during early access, with sample orders or your own files. Paid plans are proposed and not on sale yet.</p></div></details>
+        <details class="faq__item"><summary>Does RosterStitch automatically approve an order?<svg class="icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-chevron"/></svg></summary><div class="faq__answer"><p>No. It lists changes and possible problems so a person can decide. It cannot guarantee an order is error-free, and artwork still needs its own check.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta-final" aria-labelledby="cta-title">
+    <div class="wrap cta-final__grid">
+      <h2 id="cta-title" class="reveal" data-reveal>Catch the change before the press starts.</h2>
+      <div class="cta-final__actions reveal" data-reveal>
+        <a class="btn btn--primary" href="./app/#/compare"><span>Compare your rosters</span><svg class="icon icon--arrow" aria-hidden="true"><use href="./assets/icons/sprite.svg#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="./contact/?interest=demo"><span>Request a demo</span></a>
+      </div>
+      <p class="cta-final__sign"><span>RosterStitch</span><span>Check twice. Print once.</span></p>
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS INTEGRATION POINT: stays hidden until real reviews are connected. Never add invented reviews. -->
+  <div id="reviews-widget" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="./assets/images/logo-reverse.svg" alt="RosterStitch" width="224" height="32" loading="lazy">
+      <p class="site-footer__tag">Check twice. Print once.</p>
+      <p class="site-footer__about">Uniform order checks for team apparel shops. Compare two rosters and see what changed before production.</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div>
+        <h2 class="site-footer__heading">Product</h2>
+        <ul>
+          <li><a href="./#how-it-works">How it works</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./pricing/">Pricing</a></li>
+          <li><a href="./app/">Compare rosters</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Company</h2>
+        <ul>
+          <li><a href="./contact/">Contact</a></li>
+          <li><a href="./contact/?interest=demo">Request a demo</a></li>
+          <li><a href="./privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap site-footer__base">
+    <p>&copy; 2026 RosterStitch. Comparisons assist your review; they do not approve orders.</p>
+    <p><a class="site-footer__credit" href="https://detzelsolutions.com" rel="noopener">Website by Detzel Solutions</a></p>
+  </div>
+  <!--
+    AI CHATBOT INTEGRATION POINT
+    A future chatbot script can be added here, below the footer, on marketing pages only.
+    Never load it on /app/ or /review/, and never pass roster data to it.
+    Example: <script src="https://chat.example.com/widget.js" defer></script>
+    Remember to add the chatbot host to the Content-Security-Policy in src/_headers.
+  -->
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RosterStitch app — compare uniform rosters</title>
+  <meta name="description" content="Open two team uniform rosters and see what changed: numbers, sizes, missing details, added and removed players. Runs in your browser; files are not uploaded.">
+  <link rel="canonical" href="https://rosterstitch.pages.dev/app/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141719">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RosterStitch">
+  <meta property="og:title" content="RosterStitch — compare uniform rosters">
+  <meta property="og:description" content="Compare two rosters in your browser. Files are not uploaded.">
+  <meta property="og:url" content="https://rosterstitch.pages.dev/app/">
+  <meta property="og:image" content="https://rosterstitch.pages.dev/assets/images/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <script src="../assets/js/boot.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body class="app">
+<a class="skip-link" href="#app-main">Skip to content</a>
+<header class="app-bar">
+  <a class="app-bar__brand" href="../" aria-label="RosterStitch website home"><img src="../assets/images/logo-reverse.svg" alt="RosterStitch" width="168" height="24"></a>
+  <span class="app-bar__local" title="Files are read and compared on this device"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg><span>Processed on this device</span></span>
+  <nav class="app-bar__links" aria-label="Website">
+    <a href="../pricing/">Pricing</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+  <button class="app-bar__menu" type="button" aria-expanded="false" aria-controls="app-nav" data-app-menu><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-menu"/></svg><span>Menu</span></button>
+</header>
+
+<div class="app-shell">
+  <nav class="app-nav" id="app-nav" aria-label="App">
+    <ul class="app-nav__list">
+      <li><a class="app-nav__link" href="#/overview" data-route="overview"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-grid"/></svg><span>Overview</span></a></li>
+      <li><a class="app-nav__link" href="#/compare" data-route="compare"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-columns"/></svg><span>New comparison</span></a></li>
+      <li><a class="app-nav__link" href="#/inspect" data-route="inspect"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-inspect"/></svg><span>Inspect a roster</span></a></li>
+      <li><a class="app-nav__link" href="#/history" data-route="history"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-history"/></svg><span>Order history</span></a></li>
+      <li><a class="app-nav__link" href="#/reports" data-route="reports"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-report"/></svg><span>Reports</span></a></li>
+      <li><a class="app-nav__link" href="#/packing" data-route="packing"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-box"/></svg><span>Packing lists</span></a></li>
+      <li><a class="app-nav__link" href="#/vendor" data-route="vendor"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck"/></svg><span>Vendor verification</span></a></li>
+      <li><a class="app-nav__link" href="#/approvals" data-route="approvals"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-approve"/></svg><span>Customer review</span></a></li>
+    </ul>
+    <ul class="app-nav__list app-nav__list--secondary">
+      <li><a class="app-nav__link" href="#/settings" data-route="settings"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-gear"/></svg><span>Settings</span></a></li>
+      <li><a class="app-nav__link" href="#/help" data-route="help"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-help"/></svg><span>Help</span></a></li>
+    </ul>
+    <p class="app-nav__foot mono">Check twice. Print once.</p>
+  </nav>
+  <main class="app-main" id="app-main" tabindex="-1">
+    <noscript>
+      <div class="app-noscript">
+        <h1>JavaScript is required</h1>
+        <p>RosterStitch reads and compares spreadsheets inside your browser, which needs JavaScript. Turn JavaScript on for this site and reload the page. Your files are never uploaded.</p>
+        <p><a href="../">Back to the website</a></p>
+      </div>
+    </noscript>
+    <div class="app-loading" data-app-loading><span class="spinner" aria-hidden="true"></span><span>Loading RosterStitch…</span></div>
+    <div data-app-view></div>
+  </main>
+</div>
+<div class="toasts" aria-live="polite" aria-atomic="false" data-toasts></div>
+<div class="print-root" data-print-root aria-hidden="true"></div>
+</body>
+</html>
