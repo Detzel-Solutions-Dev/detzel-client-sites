@@ -8,6 +8,7 @@ import { fileCard } from "../file-input.js";
 import { mappingEditor } from "../mapping-editor.js";
 import { pageHeader, button, notice, statGrid, busy } from "../components.js";
 import { run } from "../../engine-client.js";
+import { ensureAccess } from "../../access.js";
 import { SAMPLES, fetchSample, slotInput } from "../../workspace.js";
 import { detectMode, aggregateCandidates, defaultAggregateFields } from "../../core/reconciliation.js";
 import { mappedFields } from "../../core/records.js";
@@ -32,7 +33,7 @@ export async function render(host, params) {
       const [a, v] = await Promise.all([fetchSample(s.approved), fetchSample(s.vendor)]);
       Object.assign(V(), { files: { approved: a, vendor: v }, result: null, mode: "auto", aggregateFields: [], sample: true });
       b.done(); await reconcileNow();
-    } catch (err) { b.done(); toast(err.message, { kind: "error" }); }
+    } catch (err) { b.done(); if (err.code !== "cancelled") toast(err.message, { kind: "error" }); }
   }
   draw();
 }
@@ -102,6 +103,7 @@ async function reconcileNow() {
   try {
     const am = mappedFields(v.files.approved.mapping), vm = mappedFields(v.files.vendor.mapping);
     const mode = v.mode === "auto" ? detectMode(am, vm) : v.mode;
+    await ensureAccess({ kind: "reconcile", sample: !!(v.files.approved.sample && v.files.vendor.sample), inputs: [slotInput(v.files.approved), slotInput(v.files.vendor)] });
     v.result = await run("reconcile", { approved: slotInput(v.files.approved), vendor: slotInput(v.files.vendor), config: { mode, aggregateFields: v.aggregateFields, options: state.settings.compare, rules: state.settings.rules } });
   } catch (err) { if (err.code !== "cancelled") toast(err.message, { kind: "error" }); }
   b.done();

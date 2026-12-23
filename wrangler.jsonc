@@ -25,7 +25,9 @@
 
   // Pause state written by the billing system (dashboard). Read-only here, fails open.
   "kv_namespaces": [
-    { "binding": "SITE_STATUS", "id": "89720b22a01c4743bebd7ff8a23ff9b3" }
+    { "binding": "SITE_STATUS", "id": "89720b22a01c4743bebd7ff8a23ff9b3" },
+    // RosterStitch accounts, sessions and free-test counters (see src/rosterstitch-api.js).
+    { "binding": "RS_ACCOUNTS", "id": "9c976ae40523488da170d1092d88bbd2" }
   ],
 
   "vars": {

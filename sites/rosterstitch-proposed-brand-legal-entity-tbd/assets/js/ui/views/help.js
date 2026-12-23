@@ -27,7 +27,7 @@ export function render(root) {
     el("ul", { className: "plain-list" },
       el("li", {}, "Files up to 25 MB and 50,000 rows per sheet."),
       el("li", {}, "Password-protected workbooks must be unlocked first."),
-      el("li", {}, "No accounts, cloud saving or team sharing yet. Saved projects stay on this device."),
+      el("li", {}, "Without an account: sample orders plus 3 comparisons of your own files. A free account gives a 30-day trial. No cloud saving or team sharing yet; saved projects stay on this device."),
       el("li", {}, "PDF reports use standard fonts; characters outside Western European alphabets are simplified in PDFs (Excel and CSV keep them exactly)."),
       el("li", {}, "Customer review responses are acknowledgements, not verified signatures."))),
     el("p", {}, "Questions or ideas? ", el("a", { href: "../contact/?interest=feedback" }, "Send us a message"), "."));

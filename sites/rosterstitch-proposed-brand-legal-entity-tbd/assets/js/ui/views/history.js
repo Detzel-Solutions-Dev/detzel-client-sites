@@ -83,7 +83,7 @@ async function open(p, revId) {
     if (discarded) toast(`${discarded} saved decisions no longer matched this data and were not applied.`, { kind: "warn" });
     p.currentRevisionId = revId; await saveProject(p);
     nav("compare");
-  } catch (err) { toast(err.message || "The project could not be opened.", { kind: "error" }); }
+  } catch (err) { if (err.code !== "cancelled") toast(err.message || "The project could not be opened.", { kind: "error" }); }
 }
 
 async function rename(p) {
@@ -116,7 +116,7 @@ function pickRevisions(p) {
       el("div", { className: "dialog__foot dialog__foot--inline" }, button("Cancel", { onClick: () => close() }), button("Compare", { kind: "primary", onClick: async () => {
         if (a.value === b.value) { err.hidden = false; err.textContent = "Choose two different revisions."; return; }
         close();
-        try { await compareRevisions(p, a.value, b.value); nav("compare"); } catch (e) { toast(e.message, { kind: "error" }); }
+        try { await compareRevisions(p, a.value, b.value); nav("compare"); } catch (e) { if (e.code !== "cancelled") toast(e.message, { kind: "error" }); }
       } })));
   } });
 }

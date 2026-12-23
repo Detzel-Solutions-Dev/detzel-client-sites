@@ -7,6 +7,7 @@ import { state, on } from "./state.js";
 import { saveSettings } from "./features/settings.js";
 import { clear } from "./ui/dom.js";
 import { saveDraft } from "./workspace.js";
+import { mountAccountBadge } from "./access.js";
 
 const VIEWS = {
   overview: () => import("./ui/views/overview.js"),
@@ -97,6 +98,7 @@ function initMobileNav() {
 window.__rsReady = true;
 saveSettings(state.settings); // applies reduce-motion preference
 initMobileNav();
+mountAccountBadge(document.querySelector("[data-account]"));
 window.addEventListener("hashchange", route);
 on("workspace", () => { saveDraft(); });
 window.addEventListener("beforeunload", (e) => {

@@ -10,6 +10,7 @@ import { reviewTable } from "../comparison-table.js";
 import { summaryPanel } from "../summary-panel.js";
 import { pageHeader, statGrid, button, notice, tabs, busy } from "../components.js";
 import { run } from "../../engine-client.js";
+import { ensureAccess } from "../../access.js";
 import { SAMPLES, fetchSample, slotInput, slotProblems } from "../../workspace.js";
 import { adoptReviewState } from "../../core/review-state.js";
 import { saveSettings, sizeOrderList } from "../../features/settings.js";
@@ -71,6 +72,7 @@ async function inspectNow() {
   const s = insp();
   const b = busy(root, "Inspecting roster");
   try {
+    await ensureAccess({ kind: "inspect", sample: !!s.file.sample, inputs: [slotInput(s.file)] });
     const result = await run("inspect", { input: slotInput(s.file), config: { options: state.settings.compare, rules: s.rules } });
     s.review = adoptReviewState(s.review, result.datasetHash).state;
     s.result = result;

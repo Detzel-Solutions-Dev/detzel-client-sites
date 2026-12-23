@@ -5,6 +5,7 @@
  */
 import { state, emit, newWorkspace } from "./state.js";
 import { run } from "./engine-client.js";
+import { ensureAccess } from "./access.js";
 import { autoMap, fieldForHeader, detectHeaderRow, headerLabels, headerSignature, applyPreset, validateMapping } from "./core/column-mapping.js";
 import { sheetWidth } from "./core/comparison.js";
 import { adoptReviewState, createReviewState } from "./core/review-state.js";
@@ -111,6 +112,7 @@ export async function runComparison({ onProgress } = {}) {
   const ws = state.ws;
   if (!ws.files.original || !ws.files.updated) throw new Error("Add both rosters first.");
   const config = compareConfig();
+  await ensureAccess({ kind: "compare", sample: !!(ws.files.original.sample && ws.files.updated.sample), inputs: [slotInput(ws.files.original), slotInput(ws.files.updated)] });
   const result = await run("compare", { original: slotInput(ws.files.original), updated: slotInput(ws.files.updated), config }, { onProgress });
   const { state: review, discarded } = adoptReviewState(ws.review, result.datasetHash);
   ws.review = review;

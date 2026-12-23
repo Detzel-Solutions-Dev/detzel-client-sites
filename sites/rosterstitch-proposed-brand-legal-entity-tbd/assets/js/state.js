@@ -2,8 +2,7 @@
  * In-memory application state. Roster data lives here (in this tab) until the user saves a
  * project. Views subscribe to change events through `bus`.
  *
- * Future accounts/billing: `entitlements` is the single place features would be gated.
- * Today every feature is available and nothing is checked against a server.
+ * Accounts and access are checked in access.js (free test, 30-day trial, full access).
  */
 import { loadSettings } from "./features/settings.js";
 

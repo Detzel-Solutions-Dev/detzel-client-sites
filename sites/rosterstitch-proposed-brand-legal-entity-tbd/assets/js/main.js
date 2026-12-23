@@ -147,7 +147,26 @@ function initContact() {
   import("./features/contact-form.js").then((m) => m.mountContactForm(host, { endpoint: FORM_ENDPOINT, clientKey: CLIENT_KEY, config: CONTACT_FORM }));
 }
 
+/** Adds "Log in" (or "Account" when signed in) to the site menus. */
+function initAccountNav() {
+  const lists = document.querySelectorAll(".site-nav__list, .mobile-menu__list");
+  if (!lists.length) return;
+  const links = [];
+  for (const list of lists) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    if (list.classList.contains("site-nav__list")) a.className = "site-nav__link";
+    a.href = new URL("../../login/", import.meta.url).toString();
+    a.textContent = "Log in";
+    li.append(a); list.append(li); links.push(a);
+  }
+  import("./access.js").then((m) => m.refreshAccount().then((acct) => {
+    if (acct.signedIn) for (const a of links) { a.textContent = "Account"; a.href = m.siteUrl("account/"); }
+  })).catch(() => { /* links stay as Log in */ });
+}
+
 window.__rsReady = true;
+initAccountNav();
 initHeader();
 initMenu();
 initReveal();

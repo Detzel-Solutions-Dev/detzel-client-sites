@@ -40,7 +40,9 @@ export async function render(root, _params, { navigate }) {
         state.ws.files.updated = draft.rev.updated ? restoreSlot(slotFromSnapshot(draft.rev.updated)) : null;
         state.ws.overrides = draft.rev.overrides || state.ws.overrides;
         state.ws.review = draft.rev.review;
-        if (state.ws.files.original && state.ws.files.updated) await runComparison();
+        if (state.ws.files.original && state.ws.files.updated) {
+          try { await runComparison(); } catch (err) { if (err.code !== "cancelled") throw err; }
+        }
         navigate("compare");
       } })));
   }

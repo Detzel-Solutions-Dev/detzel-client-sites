@@ -523,3 +523,11 @@ select.input, select.input--sm { padding-right: 32px; }
   .rtable__actions { flex-wrap: wrap; }
   .rtable__who strong { overflow-wrap: anywhere; }
 }
+/* Account status in the app bar */
+.acct-badge { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: .85rem; color: var(--muted-dark); white-space: nowrap; }
+.acct-badge + .app-bar__links { margin-left: 0; }
+.acct-badge a { color: var(--canvas); font-weight: 700; text-decoration: none; }
+.acct-badge a:hover { color: var(--thread); }
+.acct-badge__cta { background: var(--thread); color: var(--ink) !important; padding: 6px 10px; border-radius: var(--radius); }
+.acct-badge__cta:hover { background: var(--canvas); }
+@media (max-width: 980px) { .acct-badge__text { display: none; } }
