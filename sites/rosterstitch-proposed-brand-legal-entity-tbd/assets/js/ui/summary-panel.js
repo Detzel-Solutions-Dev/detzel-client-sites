@@ -39,7 +39,7 @@ export function summaryPanel(o) {
     current = productionSummary(o.originalRecords, o.updatedRecords, fields, { sizeOrder: o.sizeOrder });
     const useUnits = measure === "units" || (measure === "auto" && current.hasQuantity);
     const msel = el("select", { className: "input input--sm", id: "sum-measure" },
-      el("option", { value: "auto", selected: measure === "auto" }, current.hasQuantity ? "Quantity (units)" : "Records"),
+      el("option", { value: "auto", selected: measure === "auto" }, current.hasQuantity ? "Automatic (units)" : "Automatic (records)"),
       el("option", { value: "records", selected: measure === "records" }, "Records (rows)"),
       current.hasQuantity ? el("option", { value: "units", selected: measure === "units" }, "Quantity (units)") : null);
     msel.addEventListener("change", () => { measure = msel.value; render(); });

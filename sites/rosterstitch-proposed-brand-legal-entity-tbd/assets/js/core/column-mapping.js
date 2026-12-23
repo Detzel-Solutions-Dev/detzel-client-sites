@@ -20,7 +20,7 @@ export const FIELDS = [
   { key: "printName",  label: "Name on garment",    kind: "print",    group: "Personalization",
     aliases: ["name on jersey", "print name", "personalization", "jersey name", "back name", "name on back", "printed name", "nameplate", "name bar"] },
   { key: "number",     label: "Jersey number",      kind: "number",   group: "Personalization",
-    aliases: ["number", "#", "no", "no.", "num", "jersey", "jersey number", "jersey #", "jersey no", "player number", "uniform number", "jersey num", "uniform #", "player #"] },
+    aliases: ["number", "#", "no", "no.", "num", "jersey number", "jersey #", "jersey no", "player number", "uniform number", "jersey num", "uniform #", "player #"] },
   { key: "jerseySize", label: "Jersey size",        kind: "size",     group: "Sizes",
     aliases: ["size", "shirt size", "jersey size", "top size", "uniform size", "top", "shirt", "jersey sz", "garment size"] },
   { key: "shortsSize", label: "Shorts size",        kind: "size",     group: "Sizes",
@@ -58,6 +58,7 @@ export const GARMENT_FIELDS = ["product", "sku"];
 export function normalizeHeader(h) {
   return cleanCell(h).toLowerCase()
     .replace(/[_\-]+/g, " ")
+    .replace(/(\p{L})#/gu, "$1 #")
     .replace(/[^\p{L}\p{N}# ]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();

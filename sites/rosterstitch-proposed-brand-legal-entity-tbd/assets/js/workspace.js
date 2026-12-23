@@ -5,7 +5,7 @@
  */
 import { state, emit, newWorkspace } from "./state.js";
 import { run } from "./engine-client.js";
-import { autoMap, detectHeaderRow, headerLabels, headerSignature, applyPreset, validateMapping } from "./core/column-mapping.js";
+import { autoMap, fieldForHeader, detectHeaderRow, headerLabels, headerSignature, applyPreset, validateMapping } from "./core/column-mapping.js";
 import { sheetWidth } from "./core/comparison.js";
 import { adoptReviewState, createReviewState } from "./core/review-state.js";
 import { loadPresets } from "./features/settings.js";
@@ -53,6 +53,9 @@ export async function fetchSample(fileName) {
 }
 
 function firstUsefulSheet(sheets) {
+  const looksLikeRoster = (s) => s.rows.slice(0, 15).some((r) => r.filter((c) => fieldForHeader(c)).length >= 2);
+  const best = sheets.findIndex((s) => !s.hidden && looksLikeRoster(s));
+  if (best >= 0) return best;
   const idx = sheets.findIndex((s) => !s.hidden && s.rows.filter((r) => r.some((c) => String(c).trim())).length >= 2);
   return idx >= 0 ? idx : 0;
 }

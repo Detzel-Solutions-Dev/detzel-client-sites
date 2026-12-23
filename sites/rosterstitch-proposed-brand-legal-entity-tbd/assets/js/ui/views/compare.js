@@ -121,7 +121,7 @@ function drawSetup() {
     ws.dirty = true;
     swap.disabled = !ws.files.original && !ws.files.updated;
     renderMapping(mapHost, actionHost);
-    const s = root.querySelector(".steps");
+    const s = root.querySelector(".steps-bar");
     if (s) s.replaceWith(steps(ws.files.original && ws.files.updated ? 2 : 1));
   }
 }

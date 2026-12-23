@@ -39,9 +39,10 @@ export function fileCard(opts) {
       opts.onChange(slot);
       toast(`${file.name} loaded: ${plural(dataRows(slot), "data row")}.`, { kind: "success", timeout: 3000 });
     } catch (err) {
-      card.classList.remove("is-busy");
       if (err.code === "cancelled") return;
       showError(err.message || "This file could not be read.");
+    } finally {
+      card.classList.remove("is-busy");
     }
   }
 

@@ -131,7 +131,7 @@ export function inspectRoster(records, mapped, rules = DEFAULT_RULES, opts = {})
       if (!q) continue;
       if (!q.ok) {
         if (q.reason === "blank") add("quantity-blank", R.requiredFields.includes("quantity") ? "critical" : "review", `${r.displayName} (row ${r.row}): quantity is blank and is not counted in quantity totals.`, [r], "quantity");
-        else add("quantity-invalid", "critical", `${r.displayName} (row ${r.row}): quantity “${r.values.quantity.trim()}” is not a whole number.`, [r], "quantity");
+        else add("quantity-invalid", "critical", `${r.displayName} (row ${r.row}): quantity “${r.values.quantity.trim()}” ${q.reason === "negative" ? "is below zero" : "is not a whole number"}.`, [r], "quantity");
         continue;
       }
       if (q.value === 0 && !R.allowZeroQuantity) add("quantity-zero", "critical", `${r.displayName} (row ${r.row}): quantity is 0.`, [r], "quantity");
