@@ -203,15 +203,16 @@ export function reviewTable(o) {
       actions.append(decisionBtn(r, "confirmed", "check", "Confirm"), decisionBtn(r, "flagged", "flag", "Flag"), decisionBtn(r, "ignored", "ignore", "Ignore"));
     }
     const expand = el("button", { type: "button", className: "icon-btn", "aria-expanded": String(st.open.has(r.key)), "aria-label": `Details for ${r.name}`, on: { click: () => { st.open.has(r.key) ? st.open.delete(r.key) : st.open.add(r.key); renderBody(); } } }, icon(note ? "note" : "chevron"));
-    tr.append(
+    tr.append(...[
       el("td", { className: "rtable__check" }, cb),
-      el("td", { className: "rtable__who", "data-label": "Player" }, el("strong", {}, r.name || "—"), sub ? el("span", { className: "rtable__sub" }, sub) : null),
+      el("td", { className: "rtable__who", "data-label": "Player" }, el("strong", {}, r.name || "—"), sub ? el("span", { className: "rtable__sub" }, sub) : null,
+        el("span", { className: "rtable__rowref mono" }, `Rows ${rowRef(r)}`)),
       el("td", { className: "rtable__field", "data-label": "Field" }, r.fieldLabel || "—"),
       o.inspection ? null : fromCell, toCell,
       el("td", { className: "rtable__status", "data-label": "Status" }, el("span", { className: `status ${ccls}` }, clabel), sev ? el("span", { className: `status ${sev[0]}` }, icon(sev[2]), sev[1]) : null),
       el("td", { className: "rtable__rows mono", "data-label": "Rows" }, rowRef(r)),
       el("td", { className: "rtable__decision", "data-label": "Review" }, status ? el("span", { className: `status ${DECISION_CLS[status]}` }, DECISIONS[status]) : el("span", { className: "muted" }, "Open"), actions),
-      el("td", { className: "rtable__more" }, expand));
+      el("td", { className: "rtable__more" }, expand)].filter(Boolean));
     return tr;
   }
 
