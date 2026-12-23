@@ -218,7 +218,7 @@ export function reviewTable(o) {
   function valueNode(v, r, side) {
     if (r.category === "added" && side === "from") return el("span", { className: "muted" }, "Not in original");
     if (r.category === "removed" && side === "to") return el("span", { className: "muted" }, "Not in updated");
-    if (r.category === "unchanged") return el("span", { className: "muted" }, "—");
+    if (r.category === "unchanged" || (r.category === "issue" && side === "from")) return el("span", { className: "muted" }, "—");
     if (r.category === "changed" && side === "to" && String(v).trim() === "") return el("span", { className: "val-missing" }, icon("alert"), "Missing");
     return el("span", { className: "val" + (side === "to" && r.category === "changed" ? " val--to" : "") }, cellText(v));
   }

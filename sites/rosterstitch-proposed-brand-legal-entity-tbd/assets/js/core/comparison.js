@@ -15,6 +15,9 @@ import {
   DEFAULT_COMPARE_OPTIONS, compareText, numberKey, sizeKey, textKey, isBlank, cleanCell
 } from "./normalization.js";
 
+/** Fields where a changed value changes what gets printed, sized or counted. */
+const PRODUCTION_FIELDS = new Set(["__name", "name", "firstName", "lastName", "printName", "number", "jerseySize", "shortsSize", "quantity"]);
+
 /** Fields compared directly (identity name parts are compared as one "Player name"). */
 const COMPARABLE = ["playerId", "printName", "number", "jerseySize", "shortsSize", "quantity",
   "product", "sku", "color", "team", "division", "orderId", "gender", "sleeve", "notes"];
@@ -134,7 +137,8 @@ export function compareRosters(originalInput, updatedInput, config = {}) {
       const from = rawValue(p.original, f), to = rawValue(p.updated, f);
       const kind = isBlank(to) ? "cleared" : isBlank(from) ? "filled" : "changed";
       const reqKey = f === "__name" ? "name" : f;
-      const severity = kind === "cleared" ? (required.has(reqKey) ? "critical" : "review") : "info";
+      // Changes to anything printed on or sized for a garment must be checked before production.
+      const severity = kind === "cleared" ? (required.has(reqKey) ? "critical" : "review") : PRODUCTION_FIELDS.has(f) ? "review" : "info";
       changes.push({ field: f, label: fieldLabel(f, customLabelsByKey), from, to, kind, severity });
     }
     items.push({

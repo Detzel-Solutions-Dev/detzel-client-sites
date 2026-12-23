@@ -514,3 +514,12 @@ select.input, select.input--sm { padding-right: 32px; }
   .rtable__decision .rtable__actions { width: 100%; }
   .rtable__decision > .status, .rtable__decision > .muted { min-width: 0; }
 }
+/* Keep the review table inside the page on laptop widths: let badges and review buttons stack instead of forcing a sideways scroll. */
+@media (min-width: 761px) {
+  .rtable__status, .rtable__decision, .rtable__field { white-space: normal; }
+  .rtable__status .status { display: flex; width: max-content; max-width: 100%; }
+  .rtable__status .status + .status { margin: 4px 0 0; }
+  .rtable__decision > .status, .rtable__decision > .muted { display: block; width: max-content; margin: 0 0 6px; }
+  .rtable__actions { flex-wrap: wrap; }
+  .rtable__who strong { overflow-wrap: anywhere; }
+}
