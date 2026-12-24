@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 90-second roster challenge — RosterStitch</title>
+<meta name="claude:search" content="An interactive 90-second challenge for team apparel shops: compare an original and a revised fictional team roster, find the 10 review items, then see the full list RosterStitch flags. It looks like a dark header with two spreadsheet tables side by side, a countdown timer and a score card. Also called a spot-the-difference roster game.">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Can you find the 10 changes in a revised team roster in 90 seconds? A free roster-checking challenge for team apparel shops, from RosterStitch.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#141719;--ink-3:#3a4145;--canvas:#f7f4eb;--paper:#fffdf7;--thread:#ff552e;--thread-ink:#c2370f;--steel:#c7cdcc;--steel-2:#e4e2da;--muted:#555c5f;--ok:#1f6b46;--ok-bg:#e3efe6;--warn:#8a5a00;--warn-bg:#f7ebcf;--crit:#b3261e;--crit-bg:#f7e1dd;--info:#23507a;--info-bg:#e2eaf2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 Arial,"Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
+.mono{font-family:"Courier New",Courier,ui-monospace,monospace}
+header.top{background:var(--ink);color:var(--canvas);padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:22px}
+.tag{font:700 12px/1.2 "Courier New",monospace;color:#a9b0ae}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,48px) 80px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+.lead{font-size:1.1rem;max-width:62ch;color:var(--ink-3);margin:0 0 20px}
+.bar{position:sticky;top:0;z-index:5;background:var(--canvas);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1.5px solid var(--ink);margin-bottom:18px}
+.clock{font:700 2rem/1 "Courier New",monospace;min-width:4.2ch}
+.clock.low{color:var(--crit)}
+.meter{flex:1 1 160px;height:10px;background:var(--steel-2);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--thread);width:100%;transition:width 1s linear}
+.marks{font-weight:700}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font-weight:700}
+.btn:hover{background:var(--ink);color:var(--canvas)}
+.btn--primary{background:var(--thread);border-color:var(--thread);color:var(--ink)}
+.btn--primary:hover{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.btn:focus-visible,.cell:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.sheets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;position:relative}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.sheet h2{margin:0;padding:10px 14px;font-size:1rem;background:var(--ink);color:var(--canvas);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sheet h2 span{font:400 12px/1.6 "Courier New",monospace;color:#a9b0ae}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 11px/1.3 "Courier New",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#efece2;padding:8px 6px;border-bottom:1px solid var(--steel)}
+td{padding:0;border-bottom:1px solid var(--steel-2)}
+.cell{display:block;width:100%;min-height:40px;padding:9px 6px;border:0;background:transparent;text-align:left;color:var(--ink);font:inherit;font-size:14px;border-radius:0}
+.cell.num,.cell.sz{font-family:"Courier New",monospace;font-weight:700}
+.cell:hover{background:#fff3e8}
+.cell.marked{background:var(--thread);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.cell.empty::after{content:"(blank)";color:var(--muted);font-weight:400;font-style:italic}
+.cell.marked.empty::after{color:var(--ink)}
+.sheets.locked .sheet{filter:blur(6px);pointer-events:none;user-select:none}
+.cover{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+.cover[hidden]{display:none}
+.cover .card{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:24px;max-width:460px;text-align:center;box-shadow:0 12px 40px rgba(20,23,25,.18)}
+.cover h3{margin:0 0 8px;font-size:1.4rem}
+.cover p{margin:0 0 16px;color:var(--ink-3)}
+.hint{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+/* results */
+.sheets.revealed .cell.hit{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}
+.sheets.revealed .cell.miss{background:var(--warn-bg);box-shadow:inset 0 0 0 2px var(--warn)}
+.sheets.revealed .cell.wrong{background:#eee;text-decoration:line-through}
+#results[hidden]{display:none}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 20px}
+.score div{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:16px}
+.score b{display:block;font:700 2.4rem/1 "Courier New",monospace}
+.score span{color:var(--muted);font-size:.9rem}
+.score .rs{background:var(--ink);color:var(--canvas)}
+.score .rs span{color:#a9b0ae}
+.verdict{font-size:1.3rem;font-weight:700;margin:0 0 6px}
+.list{list-style:none;margin:16px 0;padding:0;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--steel-2)}
+.list li:last-child{border-bottom:0}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.dot.y{background:var(--ok);color:#fff}
+.dot.n{background:var(--warn-bg);color:var(--warn);border:1.5px solid var(--warn)}
+.what strong{display:block}
+.what small{color:var(--muted)}
+.badge{font:700 12px/1.35 Arial,sans-serif;padding:3px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.badge.review{color:var(--warn);background:var(--warn-bg)}
+.badge.crit{color:var(--crit);background:var(--crit-bg)}
+.badge.info{color:var(--info);background:var(--info-bg)}
+.note{border-left:4px solid var(--info);background:var(--info-bg);padding:12px 14px;margin:16px 0;font-size:.95rem}
+.cta{background:var(--ink);color:var(--canvas);border-radius:4px;padding:clamp(20px,4vw,36px);margin-top:28px;display:grid;gap:14px}
+.cta h2{margin:0;font-size:clamp(24px,3.5vw,36px);line-height:1.1}
+.cta p{margin:0;color:#d8d5cc;max-width:60ch}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:4px;font-weight:700;text-decoration:none}
+.cta a.p{background:var(--thread);color:var(--ink)}
+.cta a.g{border:1.5px solid var(--canvas);color:var(--canvas)}
+.fine{color:var(--muted);font-size:.85rem;margin-top:24px}
+@media(max-width:760px){.sheets{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr)}.list li{grid-template-columns:auto minmax(0,1fr)}.list li .badge{grid-column:2;justify-self:start}.clock{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" style="color:inherit;text-decoration:none"><svg viewBox="0 0 80 100" aria-hidden="true"><path fill="#ff552e" d="M4 52L18 38 38 58 51 32H73L43 92Z"/><path fill="#f7f4eb" d="M55 24L63 8H85L77 24Z"/></svg>RosterStitch</a>
+  <div class="tag">Check twice. Print once.</div>
+</header>
+<main>
+  <h1>The 90-second roster challenge.</h1>
+  <p class="lead">The coach just sent a revised roster for the <span id="team">Falcons 12U</span>. Same team, new spreadsheet. Find the 10 things your team needs to review before production. You have 90 seconds, or play without the timer.</p>
+
+  <div class="bar" role="group" aria-label="Challenge controls">
+    <span class="clock" id="clock" aria-live="off">1:30</span>
+    <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+    <span class="marks" id="marks" aria-live="polite">0 cells marked</span>
+    <button type="button" class="btn" id="done" disabled>I'm done</button>
+  </div>
+
+  <div class="sheets locked" id="sheets">
+    <div class="cover" id="cover">
+      <div class="card">
+        <h3>Ready?</h3>
+        <p>Compare the original roster on the left with the coach's revision on the right. Tap any value that changed, a player who was removed or added, and a number that is now used twice. Rows in a different order are not a change. Tap again to unmark.</p>
+        <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0"><button type="button" class="btn btn--primary" id="start">Start the 90 seconds</button><button type="button" class="btn" id="start-untimed">Play without a timer</button></p>
+      </div>
+    </div>
+    <section class="sheet" aria-labelledby="o-title">
+      <h2 id="o-title">Original roster <span id="o-file">falcons-original.csv · approved earlier</span></h2>
+      <table id="orig"></table>
+    </section>
+    <section class="sheet" aria-labelledby="u-title">
+      <h2 id="u-title">Coach's revision <span id="u-file">Falcons_FINAL_v3.csv · sent today</span></h2>
+      <table id="rev"></table>
+    </section>
+  </div>
+  <p class="hint">Fictional team and players, new every round. Column names and row order differ between the two files, just like real orders. Nothing you tap leaves this page.</p>
+
+  <section id="results" hidden aria-labelledby="r-title">
+    <div class="score">
+      <div><b id="s-found">0/10</b><span>review items you found</span></div>
+      <div><b id="s-time">0s</b><span>your time</span></div>
+      <div class="rs"><b>10/10</b><span>flagged by RosterStitch on this fictional sample</span></div>
+    </div>
+    <p class="verdict" id="r-title">Here is everything to review.</p>
+    <p id="r-sub"></p>
+    <ul class="list" id="list"></ul>
+    <p class="note">RosterStitch lists every change and flags anything a person should check. It never approves an order by itself: your team confirms, flags or ignores each line before production.</p>
+    <div class="cta">
+      <h2>Run this check on your real orders.</h2>
+      <p>Try RosterStitch on your own original and revised rosters. The comparison runs in your browser, so your files stay on your computer. Your first 3 comparisons are free with no account, and a 30-day free trial needs no card.</p>
+      <div class="row">
+        <a class="p" href="../app/#/compare?new=1">Compare my own rosters</a>
+        <a class="g" href="../app/#/compare?sample=basketball">See a full sample report</a>
+        <a class="g" href="../pilot/">About the founding shop pilot</a>
+      </div>
+    </div>
+    <p><button type="button" class="btn" id="again">Try the challenge again</button></p>
+  </section>
+  <p class="fine">RosterStitch assists your review; it does not approve orders or guarantee they are error-free.</p>
+</main>
+
+<script>
+{
+const SECONDS = 90;
+const KINDS = ["name", "sz", "num", "sz", "sz", "qty"];
+const HEAD_O = [["Name", "Player Name", "Athlete"], ["Name on Back", "Back Name", "Jersey Name"], ["Number", "Jersey #", "No."], ["Jersey Size", "Top Size", "Shirt Size"], ["Shorts Size", "Bottom Size", "Short Size"], ["Qty", "Quantity", "Units"]];
+const FIRST = ["Maya","Elijah","Sophia","Owen","Isabella","Lucas","Chloe","Mason","Ella","Jayden","Ava","Liam","Harper","Noah","Aria","Caleb","Nora","Wyatt","Zoe","Miles","Layla","Ezra","Riley","Grayson","Hazel","Leo","Quinn","Hudson","Stella","Isaac","Ruby","Jonah","Lila","Theo","Naomi","Silas","Piper","Asher","Clara","Rowan","Ivy","Declan","Willa","Gavin","Tessa","Emmett","Brooke","Dante"];
+const LAST = ["Thompson","Ramirez","Bennett","Mitchell","Cruz","Hart","Patterson","Reed","Novak","Brooks","Sullivan","Delgado","Okafor","Lindqvist","Hayes","Carter","Morales","Fischer","Whitaker","Gallagher","Shepherd","Castillo","Donovan","Kowalski","Pruitt","Barlow","Mendez","Larkin","Ashford","Vance","Holloway","Sinclair","Tanaka","Brennan","Calloway","Duarte","Ellison","Fairbanks","Greer","Huxley","Iverson","Jansen","Kessler","Lombardi","Marsh","Nakamura","Oakley","Pemberton"];
+const TEAMS = ["Falcons", "Hawks", "Comets", "Wildcats", "Thunder", "Mustangs", "Storm", "Raptors", "Lady Lions", "Blaze", "Titans", "Rockets", "Panthers", "Vipers"];
+const AGES = ["10U", "11U", "12U", "13U", "14U", "JV", "Varsity"];
+const YOUTH = ["YS", "YM", "YL", "YXL"];
+const $ = (id) => document.getElementById(id);
+const rnd = (n) => Math.floor(Math.random() * n);
+const pick = (a) => a[rnd(a.length)];
+const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+function typo(word) {
+  for (let tries = 0; tries < 20; tries++) {
+    const i = 1 + rnd(word.length - 2);
+    const t = rnd(2) === 0 ? word.slice(0, i) + word[i] + word.slice(i) : word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2);
+    if (t !== word && t.length >= word.length) return t;
+  }
+  return word + word[word.length - 1];
+}
+
+/** One fictional round: 10 players, a revision with exactly 10 review items, rows shuffled, columns renamed. */
+function makeRound() {
+  const firsts = shuffle(FIRST), lasts = shuffle(LAST);
+  const team = `${pick(TEAMS)} ${pick(AGES)}`;
+  const nums = shuffle([...Array(60).keys()].map((n) => n + 1));
+  const players = [];
+  for (let i = 0; i < 10; i++) {
+    const n = nums[i];
+    const num = i === 1 ? `0${1 + rnd(9)}` : String(n);
+    const yi = rnd(4);
+    const jersey = i === 0 ? YOUTH[1 + rnd(3)] : (rnd(6) === 0 ? "A" + YOUTH[yi].slice(1) : YOUTH[yi]);
+    players.push({ name: `${firsts[i]} ${lasts[i]}`, back: lasts[i].toUpperCase(), num, jersey, shorts: jersey, qty: "1" });
+  }
+  // Make sure the leading-zero number is unique.
+  const used = new Set(players.map((p, i) => (i === 1 ? null : String(Number(p.num)))));
+  while (used.has(String(Number(players[1].num)))) players[1].num = `0${1 + rnd(9)}`;
+  // Roles: 0 size mix-up, 1 number change, 2 & 3 swap, 4 shorts blank, 5 qty, 6 back-name typo, 7 removed, 8 & 9 unchanged.
+  const order = shuffle([...Array(10).keys()]);
+  const P = order.map((i) => players[i]);
+  // P[0] needs a youth jersey and P[1] the leading-zero number: swap those attributes in.
+  if (!P[0].jersey.startsWith("Y")) { P[0].jersey = pick(YOUTH.slice(1)); P[0].shorts = P[0].jersey; }
+  const lz = players[1];
+  if (P[1] !== lz) { const t = P[1].num; P[1].num = lz.num; lz.num = t; }
+  const orig = players.map((p) => [p.name, p.back, p.num, p.jersey, p.shorts, p.qty]);
+  const rev = new Map(players.map((p) => [p, [p.name, p.back, p.num, p.jersey, p.shorts, p.qty]]));
+  const allNums = () => [...rev.values()].map((r) => String(Number(r[2])));
+  const C = [];
+  // 1 size mix-up
+  const adult = "A" + P[0].jersey.slice(1);
+  rev.get(P[0])[3] = adult;
+  C.push({ p: P[0], col: 3, who: P[0].name, what: `Jersey size ${P[0].jersey} → ${adult}: a youth size became an adult size`, badge: ["review", "Needs review"] });
+  // 2 number change: 0d → 1d when free, else another free number
+  let newNum = "1" + P[1].num.slice(1);
+  while (allNums().includes(String(Number(newNum)))) newNum = String(61 + rnd(38));
+  rev.get(P[1])[2] = newNum;
+  C.push({ p: P[1], col: 2, who: P[1].name, what: `Number ${P[1].num} → ${newNum}`, badge: ["review", "Needs review"] });
+  // 3, 4 swap
+  const [a, b] = [P[2], P[3]];
+  rev.get(a)[2] = b.num; rev.get(b)[2] = a.num;
+  C.push({ p: a, col: 2, who: a.name, what: `Number ${a.num} → ${b.num}, swapped with ${b.name}`, badge: ["review", "Needs review"] });
+  C.push({ p: b, col: 2, who: b.name, what: `Number ${b.num} → ${a.num}, swapped with ${a.name}`, badge: ["review", "Needs review"] });
+  // 5 shorts blank
+  rev.get(P[4])[4] = "";
+  C.push({ p: P[4], col: 4, who: P[4].name, what: `Shorts size ${P[4].shorts} → blank`, badge: ["review", "Needs review"] });
+  // 6 quantity
+  rev.get(P[5])[5] = "2";
+  C.push({ p: P[5], col: 5, who: P[5].name, what: "Quantity 1 → 2", badge: ["review", "Needs review"] });
+  // 7 back-name typo
+  const t = typo(P[6].back);
+  rev.get(P[6])[1] = t;
+  C.push({ p: P[6], col: 1, who: P[6].name, what: `Name on the back ${P[6].back} → ${t}: a correction or a typo?`, badge: ["review", "Needs review"] });
+  // 8 removed
+  rev.delete(P[7]);
+  C.push({ p: P[7], col: "*", removed: true, who: P[7].name, what: "Removed from the roster", badge: ["info", "Removed"] });
+  // 9 added, 10 duplicate number with a player whose number did not change
+  const partner = pick([P[4], P[5], P[8], P[9]]);
+  const addedName = `${firsts[10]} ${lasts[10]}`;
+  const ay = pick(YOUTH);
+  const added = { name: addedName };
+  rev.set(added, [addedName, lasts[10].toUpperCase(), rev.get(partner)[2], ay, ay, "1"]);
+  C.push({ p: added, col: "*", who: addedName, what: "New player added", badge: ["info", "Added"] });
+  C.push({ p: added, col: 2, partner, who: `${addedName} and ${partner.name}`, what: `Both now wear number ${rev.get(partner)[2]}`, badge: ["crit", "Critical issue"] });
+  // Shuffle revision rows and work out where each item sits.
+  const revPlayers = shuffle([...rev.keys()]);
+  const revRows = revPlayers.map((p) => rev.get(p));
+  const oi = (p) => players.indexOf(p), ui = (p) => revPlayers.indexOf(p);
+  const changes = C.map((c) => {
+    let cells;
+    if (c.removed) cells = [`o:${oi(c.p)}:*`];
+    else if (c.col === "*") cells = [`u:${ui(c.p)}:*`];
+    else if (c.partner) cells = [`u:${ui(c.p)}:2`, `u:${ui(c.partner)}:2`];
+    else cells = [`u:${ui(c.p)}:${c.col}`, `o:${oi(c.p)}:${c.col}`];
+    return { who: c.who, what: c.what, badge: c.badge, cells };
+  });
+  const v = () => rnd(3);
+  const hv = HEAD_O.map(() => v());
+  const colsO = HEAD_O.map((h, i) => h[hv[i]]);
+  const colsU = HEAD_O.map((h, i) => h[(hv[i] + 1 + rnd(2)) % 3]);
+  const slug = team.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return { team, colsO, colsU, orig, rev: revRows, changes, fileO: `${slug}-original.csv · approved earlier`, fileU: `${team.replace(/\s+/g, "_")}_FINAL_v${2 + rnd(4)}.csv · sent today` };
+}
+window.__rsMakeRound = makeRound;
+
+const marked = new Set();
+let left = SECONDS, timer = null, startedAt = 0, finished = false, timed = true, round = null;
+
+function build(tableId, side, cols, rows) {
+  const t = $(tableId);
+  t.innerHTML = "";
+  const head = document.createElement("thead");
+  const hr = document.createElement("tr");
+  cols.forEach((c) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = c; hr.append(th); });
+  head.append(hr); t.append(head);
+  const body = document.createElement("tbody");
+  rows.forEach((row, r) => {
+    const tr = document.createElement("tr");
+    row.forEach((val, c) => {
+      const td = document.createElement("td");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `cell ${KINDS[c]}${val === "" ? " empty" : ""}`;
+      b.textContent = val;
+      b.dataset.key = `${side}:${r}:${c}`;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `${cols[c]} for ${row[0]}: ${val === "" ? "blank" : val}`);
+      b.addEventListener("click", () => toggle(b));
+      td.append(b); tr.append(td);
+    });
+    body.append(tr);
+  });
+  t.append(body);
+}
+
+function show(r) {
+  round = r;
+  window.__rsRound = r;
+  $("team").textContent = r.team;
+  $("o-file").textContent = r.fileO;
+  $("u-file").textContent = r.fileU;
+  build("orig", "o", r.colsO, r.orig);
+  build("rev", "u", r.colsU, r.rev);
+}
+
+function toggle(b) {
+  if (finished || !timer) return;
+  const k = b.dataset.key;
+  if (marked.has(k)) marked.delete(k); else marked.add(k);
+  b.classList.toggle("marked", marked.has(k));
+  b.setAttribute("aria-pressed", String(marked.has(k)));
+  $("marks").textContent = `${marked.size} cell${marked.size === 1 ? "" : "s"} marked`;
+}
+
+function cellMatches(pattern, key) {
+  const [s, r, c] = pattern.split(":");
+  const [ks, kr, kc] = key.split(":");
+  return s === ks && r === kr && (c === "*" || c === kc);
+}
+
+function tick() {
+  if (!timed) {
+    const sec = Math.floor((Date.now() - startedAt) / 1000);
+    $("clock").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    $("meter").style.width = "100%";
+    return;
+  }
+  left = Math.max(0, SECONDS - Math.floor((Date.now() - startedAt) / 1000));
+  $("clock").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+  $("clock").classList.toggle("low", left <= 15);
+  $("meter").style.width = `${(left / SECONDS) * 100}%`;
+  if (left === 0) finish();
+}
+
+function start(withTimer = true) {
+  timed = withTimer !== false;
+  marked.clear(); finished = false;
+  show(makeRound());
+  $("cover").hidden = true;
+  $("sheets").classList.remove("locked", "revealed");
+  $("results").hidden = true;
+  $("done").disabled = false;
+  $("marks").textContent = "0 cells marked";
+  startedAt = Date.now();
+  tick();
+  timer = setInterval(tick, 250);
+  document.querySelector("#rev .cell")?.focus({ preventScroll: true });
+}
+
+function finish() {
+  if (finished) return;
+  finished = true;
+  clearInterval(timer); timer = null;
+  $("done").disabled = true;
+  const CHANGES = round.changes;
+  const used = timed ? Math.min(SECONDS, Math.round((Date.now() - startedAt) / 1000)) : Math.round((Date.now() - startedAt) / 1000);
+  const found = CHANGES.map((ch) => [...marked].some((k) => ch.cells.some((p) => cellMatches(p, k))));
+  const n = found.filter(Boolean).length;
+  const wrong = [...marked].filter((k) => !CHANGES.some((ch) => ch.cells.some((p) => cellMatches(p, k))));
+  document.querySelectorAll(".cell").forEach((b) => {
+    const k = b.dataset.key;
+    const isChange = CHANGES.some((ch) => ch.cells.some((p) => cellMatches(p, k)));
+    if (marked.has(k) && isChange) b.classList.add("hit");
+    else if (marked.has(k)) b.classList.add("wrong");
+    else if (isChange) b.classList.add("miss");
+  });
+  $("sheets").classList.add("revealed");
+  $("s-found").textContent = `${n}/${CHANGES.length}`;
+  $("s-time").textContent = `${used}s`;
+  $("r-title").textContent = n === CHANGES.length ? "You found every change. Now picture doing that on every revised order, every week." :
+    n >= 7 ? `Sharp eyes. You found ${n} of ${CHANGES.length}, and the ones you missed are the ones that cause reprints.` :
+    `You found ${n} of ${CHANGES.length}. The swapped numbers, the blank size and the back-name typo are the easiest to miss.`;
+  $("r-sub").textContent = `Green cells are items you caught, amber cells are ones you missed${wrong.length ? `, and ${wrong.length} crossed-out cell${wrong.length === 1 ? " was" : "s were"} unchanged` : ""}.`;
+  const list = $("list"); list.innerHTML = "";
+  CHANGES.forEach((ch, i) => {
+    const li = document.createElement("li");
+    const d = document.createElement("span"); d.className = `dot ${found[i] ? "y" : "n"}`; d.textContent = found[i] ? "✓" : "!";
+    d.setAttribute("aria-label", found[i] ? "You found this" : "You missed this");
+    const w = document.createElement("span"); w.className = "what";
+    const st = document.createElement("strong"); st.textContent = ch.who;
+    const sm = document.createElement("small"); sm.textContent = ch.what;
+    w.append(st, sm);
+    const bdg = document.createElement("span"); bdg.className = `badge ${ch.badge[0]}`; bdg.textContent = ch.badge[1];
+    li.append(d, w, bdg); list.append(li);
+  });
+  $("results").hidden = false;
+  $("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  window.__rsChallenge = { found: n, wrong: wrong.length, used, round };
+}
+
+show(makeRound());
+$("start").addEventListener("click", () => start(true));
+$("start-untimed").addEventListener("click", () => start(false));
+$("done").addEventListener("click", finish);
+$("again").addEventListener("click", () => { window.scrollTo({ top: 0 }); start(timed); });
+}
+</script>
+</body>
+</html>
