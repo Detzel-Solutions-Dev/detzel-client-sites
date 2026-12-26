@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://leads.detzelsolutions.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockTether · Monthly excess material statements for contract manufacturers</title>
+<meta name="description" content="StockTether sorts the material you hold for each customer into what they signed for, what the agreement makes theirs, forecast exposure and your own risk, then builds a statement with every dollar traced to a receipt.">
+<link rel="icon" href="brand/symbol.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pilot-request.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="preview-note">Unlisted preview with fictional sample data. Please don't enter real business records.</p>
+<header class="bar">
+  <a class="logo" href="./"><img src="brand/logo.svg" alt="StockTether" width="186" height="43"></a>
+  <nav aria-label="Page">
+    <a href="#statement">The statement</a>
+    <a href="#records">Your records</a>
+    <a href="#pilot">Founding pilot</a>
+  </nav>
+  <a class="btn ink" href="app/#/sample">Open the sample</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Excess material statements for contract manufacturers</p>
+    <h1>Every amount, backed by a record.</h1>
+    <p class="lede">Each month, StockTether sorts the material you hold for each customer into what they signed for, what the agreement makes theirs, what rests only on their forecast and what is still your risk. Then it builds a modelled claim for you to review and send, with every dollar traced to a receipt.</p>
+    <div class="ctas">
+      <a class="btn jade" href="app/#/sample">See a finished statement</a>
+      <a class="btn line" href="#records">Start from your own exports</a>
+    </div>
+    <p class="fine">Free during the founding pilot. Runs in your browser: your records are never uploaded.</p>
+  </div>
+
+  <figure class="doc" aria-labelledby="doc-cap">
+    <figcaption id="doc-cap" class="doc-head"><span><b>Acme Sensor Works</b> <small>(fictional customer)</small></span><span class="mono">Excess statement · as of Nov 30, 2026</span></figcaption>
+    <p class="doc-label">Everything held for Acme: <b>$21,787.00</b> at cost</p>
+    <div class="stack" role="img" aria-label="Covered by open orders $8,370, signed for $2,870, liable under the agreement $7,030, forecast exposure $304, own risk $3,213">
+      <span class="s covered"></span><span class="s signed"></span><span class="s contract"></span><span class="s exposure"></span><span class="s own"></span>
+    </div>
+    <ul class="keys">
+      <li><i class="k covered"></i>Covered by open orders <b>$8,370.00</b></li>
+      <li><i class="k signed"></i>Signed for <b>$2,870.00</b></li>
+      <li><i class="k contract"></i>Liable under the agreement <b>$7,030.00</b></li>
+      <li><i class="k exposure"></i>Forecast exposure, not owed <b>$304.00</b></li>
+      <li><i class="k own"></i>Your own risk <b>$3,213.00</b></li>
+    </ul>
+    <table class="claim">
+      <tbody>
+        <tr><th>Signed for<small>Authorization MA-31, signed Jul 14 by R. Hale</small></th><td>$2,870.00</td></tr>
+        <tr><th>Liable under the agreement<small>Non-cancellable parts and minimum-order overbuy</small></th><td>$7,030.00</td></tr>
+        <tr><th>Holding fees<small>One month at 1.5% on stock from receipts held past 90 days, as agreed</small></th><td>$87.00</td></tr>
+        <tr class="sub"><th>Modelled claim</th><td>$9,987.00</td></tr>
+        <tr><th>Less payment received<small>Wire 7741, Oct 28</small></th><td>−$2,500.00</td></tr>
+        <tr class="tot"><th>Open balance, for review</th><td>$7,487.00</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-note">Sample data from a fictional manufacturer. Forecast exposure and your own risk are shown to the customer but never added to the claim.</p>
+  </figure>
+</section>
+
+<section class="buckets" id="statement" aria-labelledby="b-h">
+  <div class="sec-head">
+    <p class="kicker light">The statement</p>
+    <h2 id="b-h">Six buckets, filled in a fixed order. No unit is counted twice.</h2>
+    <p>Stock on hand goes to the first bucket that fits. An authorization that open orders already cover is counted once. Only signed-for stock and stock the agreement makes theirs can go on a claim, and a person reviews it before it's sent.</p>
+  </div>
+  <ol class="order">
+    <li><span class="sw covered"></span><h3>Covered by open orders</h3><p>Material that firm customer orders will use. It isn't excess, so it never goes on the claim.</p></li>
+    <li><span class="sw signed"></span><h3>Signed for</h3><p>Covered by a signed material authorization that hasn't expired or been revoked. Unsigned ones become tasks instead.</p></li>
+    <li><span class="sw contract"></span><h3>Liable under the agreement</h3><p>Non-cancellable parts and minimum-order overbuy, only where the part and the customer's terms both say so.</p></li>
+    <li><span class="sw unresolved"></span><h3>Unresolved</h3><p>A term that decides this stock isn't recorded yet, such as whether a part is non-cancellable. It's neither claimed nor written off until someone checks the agreement.</p></li>
+    <li><span class="sw exposure"></span><h3>Forecast exposure</h3><p>Rests only on the customer's forecast inside their window. Shown so you can ask them to confirm or sign, never billed.</p></li>
+    <li><span class="sw own"></span><h3>Your own risk</h3><p>No order, forecast or signature behind it. StockTether lists it so you can ask for an authorization or plan to use it.</p></li>
+  </ol>
+</section>
+
+<section class="split" aria-labelledby="claim-h">
+  <div>
+    <p class="kicker">What the customer sees</p>
+    <h2 id="claim-h">A claim they can check line by line.</h2>
+    <p>Every part opens to the receipts still on hand, with their dates, costs, supplier PO and the order or forecast each buy was made against. Where a receipt is missing its PO or its reason, StockTether makes that a task before the money goes on the claim.</p>
+  </div>
+  <div class="two">
+    <section class="col on"><h3>On the claim</h3><ul><li>Signed-for material</li><li>Material the agreement makes theirs</li><li>Holding fees, only where they agreed to fees</li><li>Less what they've already paid</li></ul></section>
+    <section class="col off"><h3>Shown, never claimed</h3><ul><li>Forecast exposure</li><li>Your own risk</li><li>Stock covered by open orders</li><li>Anything unresolved</li><li>Fees without a recorded agreement</li></ul></section>
+  </div>
+</section>
+
+<section class="records" id="records" aria-labelledby="r-h">
+  <div class="sec-head dark">
+    <p class="kicker">Your records</p>
+    <h2 id="r-h">Start from the exports you already run at month end.</h2>
+    <p>Download the seven templates, fill them from your ERP or spreadsheet, and paste each one into StockTether. Every row is checked, and anything that doesn't fit tells you the exact row and what to fix.</p>
+  </div>
+  <ul class="files">
+    <li><a href="templates/customers.csv" download>customers.csv</a><span>Each customer's terms: non-cancellable and minimum-order liability, holding window, fees and whether they agreed to them, forecast window.</span></li>
+    <li><a href="templates/parts.csv" download>parts.csv</a><span>Part number, customer, unit cost, non-cancellable, minimum order quantity.</span></li>
+    <li><a href="templates/demand.csv" download>demand.csv</a><span>Open customer orders and forecasts, with the date they're needed.</span></li>
+    <li><a href="templates/receipts.csv" download>receipts.csv</a><span>Material received, its supplier PO, and the order or forecast it was bought against.</span></li>
+    <li><a href="templates/usage.csv" download>usage.csv</a><span>Material used in production.</span></li>
+    <li><a href="templates/authorizations.csv" download>authorizations.csv</a><span>Material authorizations: quantity, how much open orders already cover, signed, expires, revoked.</span></li>
+    <li><a href="templates/payments.csv" download>payments.csv</a><span>What each customer has paid against excess material.</span></li>
+  </ul>
+  <p class="after">Each file opens with one example row from the fictional sample. Replace it with your own.</p>
+</section>
+
+<section class="approve" aria-labelledby="a-h">
+  <h2 id="a-h">An approval holds for the exact statement it was given on.</h2>
+  <p>Record who approved or disputed each statement, and how. If any record behind it changes afterwards, a receipt, a payment or a term, the statement shows that it changed since it was approved, so the version you send is always the version they agreed.</p>
+</section>
+
+<section class="limits" aria-labelledby="l-h">
+  <h2 id="l-h">What it doesn't do</h2>
+  <ul>
+    <li>It doesn't read or interpret your agreements. It applies the terms you record.</li>
+    <li>It isn't accounting or legal advice, and it doesn't decide what a customer owes. A person approves every statement before it's sent.</li>
+    <li>It doesn't connect to your ERP. You bring the records in as files.</li>
+  </ul>
+</section>
+
+<section class="pilot" id="pilot" aria-labelledby="p-h">
+  <div>
+    <p class="kicker gold">Founding pilot</p>
+    <h2 id="p-h">One complete monthly cycle, free for 30 days.</h2>
+    <p>Start with the sample or your own records with anything sensitive removed. Build one customer's statement, clear the missing-evidence tasks, and print a statement ready for your review.</p>
+    <p class="nots">No card. No automatic renewal or charge. No ERP integration, and no ruling on what an agreement means.</p>
+<form class="pilot-request" data-key="stocktether-86q8d9" data-product="StockTether" method="post" novalidate>
+<p class="pr-title">Ask for the free 30-day pilot</p>
+<p class="pr-note">Request a 30-day free pilot, subject to availability. No card, charge or automatic renewal. Your contact details and optional message are sent to Detzel Solutions to respond to your inquiry; sample workspace data stays in your browser.</p>
+<div class="pr-grid">
+<label>Full name<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+<label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Company<input name="company" type="text" autocomplete="organization" maxlength="150"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+</div>
+<label class="pr-wide">What would you test first? (optional; please do not include confidential business or personal information)<textarea name="message" rows="3" maxlength="1500"></textarea></label>
+<div class="pr-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" disabled>Request the free pilot</button><noscript><p>Enable JavaScript to use this form, or contact us by email below.</p></noscript>
+<p class="pr-status" role="status" aria-live="polite"></p>
+<p class="pr-alt">Prefer email? Write to <a href="mailto:jaxon@detzelsolutions.com?subject=StockTether%2030-day%20pilot">jaxon@detzelsolutions.com</a>.</p>
+</form>
+  </div>
+  <div class="pilot-act">
+    <a class="btn gold" href="app/#/data">Start the pilot workspace</a>
+    <a class="btn line light" href="app/#/sample">Try the sample first</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="brand/symbol.svg" alt="" width="34" height="34">
+  <p>StockTether builds excess material statements from the records and terms you enter. It isn't accounting or legal advice.</p>
+  <p class="fonts">Set in Manrope (SIL Open Font License).</p>
+</footer>
+<script src="pilot-request.js" defer></script>
+</body>
+</html>
