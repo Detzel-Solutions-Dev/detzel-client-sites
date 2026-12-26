@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockTether · Monthly excess statements</title>
+<meta name="description" content="Turn the excess material you hold for each customer into a monthly statement they can approve: signed, contract-liable, forecast exposure and your own risk, kept apart.">
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the statements</a>
+<p class="preview-note">Unlisted preview with fictional sample data. Please don't enter real business records.</p>
+<header class="top">
+  <a class="brand" href="../"><img src="../brand/logo-reverse.svg" alt="StockTether" width="165" height="38"></a>
+  <nav aria-label="StockTether">
+    <a href="#/" data-nav="">Statements</a>
+    <a href="#/tasks" data-nav="tasks">Tasks <span class="count" id="nav-open"></span></a>
+    <a href="#/data" data-nav="data">Records</a>
+    <a href="#/project" data-nav="project">Project</a>
+  </nav>
+  <span class="saved" id="save-state">Nothing saved yet</span>
+</header>
+<main id="view" tabindex="-1"><p class="loading">Opening…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

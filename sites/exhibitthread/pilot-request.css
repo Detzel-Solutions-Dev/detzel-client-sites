@@ -1,0 +1,18 @@
+/* Free 30-day pilot request form, shared by the TesselKey product pages. Inherits each page's fonts and colours. */
+.pilot-request{margin-top:22px;max-width:620px;text-align:left;font:inherit;color:inherit}
+.pilot-request .pr-title{font-weight:800;font-size:1.05rem;margin:0 0 4px}
+.pilot-request .pr-note{margin:0 0 14px;font-size:.9rem;opacity:.85}
+.pilot-request .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.pilot-request label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:700}
+.pilot-request .pr-wide{margin-top:10px}
+.pilot-request input,.pilot-request textarea{font:inherit;font-weight:400;font-size:1rem;color:#14161a;background:#fff;border:1px solid rgba(0,0,0,.28);border-radius:4px;padding:10px 11px;min-height:44px;width:100%;box-sizing:border-box}
+.pilot-request textarea{resize:vertical;min-height:84px}
+.pilot-request input:focus-visible,.pilot-request textarea:focus-visible,.pilot-request button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.pilot-request button{margin-top:14px;font:inherit;font-weight:800;min-height:48px;padding:12px 22px;border-radius:4px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.pilot-request button:hover{background:rgba(127,127,127,.15)}
+.pilot-request button:disabled{opacity:.6;cursor:default}
+.pilot-request .pr-status{min-height:1.4em;margin:10px 0 0;font-weight:700;font-size:.92rem}
+.pilot-request .pr-alt{margin:6px 0 0;font-size:.85rem;opacity:.85}
+.pilot-request .pr-alt a{color:inherit;text-decoration:underline}
+.pilot-request .pr-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.pilot-request .pr-grid{grid-template-columns:1fr}}

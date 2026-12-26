@@ -1,0 +1,2 @@
+part,customer,desc,unitCost,ncnr,moq,leadTimeDays
+MCU-F4,ACME,"Microcontroller, 64-pin",4.1,yes,0,140

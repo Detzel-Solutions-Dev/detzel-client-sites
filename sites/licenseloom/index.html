@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://leads.detzelsolutions.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LicenseLoom · Know what the royalty statement adds up to</title>
+<meta name="description" content="LicenseLoom checks each licensee's royalty statement against your licence terms, line by line, and turns every difference into a case you can work to a close. Runs in your browser.">
+<link rel="icon" href="brand/symbol.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pilot-request.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="preview-note">Unlisted preview with fictional sample data. Please don't enter real business records.</p>
+<header class="bar">
+  <a class="logo" href="./"><img src="brand/logo.svg" alt="LicenseLoom" width="190" height="40"></a>
+  <nav aria-label="Page">
+    <a href="#checks">What it checks</a>
+    <a href="#review">How a review runs</a>
+    <a href="#pilot">Founding pilot</a>
+  </nav>
+  <a class="btn ink" href="app/#/sample">Open the sample desk</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Royalty statement checking for licensors</p>
+    <h1>Know what the statement <em>adds up to.</em></h1>
+    <p class="lede">LicenseLoom reads each licensee's royalty statement against the terms you agreed: the rate for each product, channel and territory, the deduction cap, the advance and the minimum. Every difference becomes a case you can work to a close, with the line, the term and the arithmetic beside it.</p>
+    <div class="ctas">
+      <a class="btn violet" href="app/#/sample">Check the sample statement</a>
+      <a class="btn line" href="app/#/licence/new">Start with your own licence</a>
+    </div>
+    <p class="fine">Free during the founding pilot. Runs in your browser: your statements are never uploaded.</p>
+  </div>
+
+  <figure class="paper" aria-labelledby="paper-cap">
+    <figcaption id="paper-cap" class="paper-head">
+      <span class="paper-from">Harbor Mug Co. <small>(fictional licensee)</small></span>
+      <span class="paper-what">Royalty statement · Q4 2025 · licence HM-2025</span>
+    </figcaption>
+    <table class="stmt">
+      <thead><tr><th scope="col">SKU</th><th scope="col">Channel</th><th scope="col" class="n">Gross</th><th scope="col" class="n">Deductions</th><th scope="col" class="n">Rate</th><th scope="col" class="n">Royalty</th><th scope="col" class="m"><span class="sr">Mark</span></th></tr></thead>
+      <tbody>
+        <tr data-mark="1"><td>MUG-FERN-12</td><td>Retail</td><td class="n">54,600.00</td><td class="n"><span class="hl">3,276.00</span></td><td class="n">8%</td><td class="n">4,105.92</td><td class="m"><button type="button" class="mk" data-mark="1" aria-label="Note 1: deductions over the cap">1</button></td></tr>
+        <tr data-mark="2"><td>MUG-QUILL-16</td><td>Retail</td><td class="n">35,200.00</td><td class="n"><span class="hl">2,112.00</span></td><td class="n">8%</td><td class="n">2,647.04</td><td class="m"><button type="button" class="mk" data-mark="2" aria-label="Note 2: deductions over the cap">2</button></td></tr>
+        <tr data-mark="3"><td>TUMB-FERN-20</td><td>Online</td><td class="n">44,800.00</td><td class="n">0.00</td><td class="n"><span class="hl">8%</span></td><td class="n">3,584.00</td><td class="m"><button type="button" class="mk" data-mark="3" aria-label="Note 3: wrong online rate">3</button></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="5">Reported and paid</th><td class="n">10,336.96</td><td></td></tr></tfoot>
+    </table>
+    <ol class="notes">
+      <li data-mark="1"><b>Deductions over the cap.</b> 6% of gross was deducted; the licence caps deductions at 3%. Only $1,638.00 counts, so this line comes to $4,236.96, not $4,105.92.</li>
+      <li data-mark="2"><b>Deductions over the cap.</b> Same 3% cap: $1,056.00 counts, so $2,731.52 by the terms against $2,647.04 reported.</li>
+      <li data-mark="3"><b>Wrong online rate.</b> The licence sets 10% for drinkware sold online; the statement used 8%. $4,480.00 by the terms against $3,584.00.</li>
+    </ol>
+    <div class="tally">
+      <div><span>Reported</span><b>$10,336.96</b></div>
+      <div><span>By the licence terms</span><b>$11,448.48</b></div>
+      <div class="diff"><span>Modelled difference, for review</span><b>$1,111.52</b></div>
+    </div>
+    <p class="paper-note">Sample data. The figures are LicenseLoom's working from the sample licence, not a finding about any real company.</p>
+  </figure>
+</section>
+
+<section class="band" id="checks" aria-labelledby="checks-h">
+  <div class="band-head">
+    <p class="kicker">What it checks</p>
+    <h2 id="checks-h">The reasons statements come in short, checked on every line.</h2>
+    <p>Forensic royalty auditors name wrong rates and deductions beyond what the licence allows among the usual reasons a report comes in short. LicenseLoom checks every line against the terms you enter, and only those.</p>
+  </div>
+  <ul class="checks">
+    <li><h3>Rates</h3><p>The right rate for each product category, channel and territory. When two rates fit a line equally, it asks you instead of guessing.</p></li>
+    <li><h3>Deduction cap</h3><p>Returns, discounts and allowances above the share of gross your licence allows.</p></li>
+    <li><h3>Advance</h3><p>Recouped report by report in period order, with the balance carried forward.</p></li>
+    <li><h3>Minimum guarantee</h3><p>Measured by contract year, prorated for part years, and counted only once a year has closed.</p></li>
+    <li><h3>Late and missing reports</h3><p>Reports that came after the due date, and periods with no report at all. Interest only where your licence sets a rate.</p></li>
+    <li><h3>Products and territories</h3><p>SKUs that aren't on the licence or aren't approved, and sales in territories it doesn't cover.</p></li>
+    <li><h3>Term and sell-off</h3><p>Sales before the licence began or after the sell-off period ended.</p></li>
+    <li><h3>The statement's own arithmetic</h3><p>Lines that don't add up on their own numbers, and lines repeated word for word.</p></li>
+  </ul>
+</section>
+
+<section class="review" id="review" aria-labelledby="review-h">
+  <p class="kicker">How a review runs</p>
+  <h2 id="review-h">From a statement in your inbox to a reply your licensee can check.</h2>
+  <ol class="steps">
+    <li><span class="num">I</span><h3>Enter the licence once</h3><p>Term and sell-off, the rates table, deduction cap, advance, minimum, approved products and territories. Leave a term blank if you haven't checked it, and the findings that depend on it wait for you.</p></li>
+    <li><span class="num">II</span><h3>Bring in the statement</h3><p>Paste it from a spreadsheet or open the CSV. Match the columns once, see a preview, then add it. A second report for the same period, or a month inside a quarter already reported, is refused.</p></li>
+    <li><span class="num">III</span><h3>Work each finding</h3><p>Each one opens the statement line with the full working and the term it rests on. Give it an owner, a status and notes. If the statement or the terms change later, a closed case reopens and says so.</p></li>
+    <li><span class="num">IV</span><h3>Send the packet</h3><p>A period-by-period reconciliation with the advance and minimum carried forward, every finding with its status, and a clarification letter you edit before it goes. Print it, save it as a PDF or download the lines.</p></li>
+  </ol>
+</section>
+
+<section class="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What it doesn't do</h2>
+  <ul>
+    <li>It doesn't read or interpret your contract. It checks the terms you enter.</li>
+    <li>It isn't a legal opinion or a forensic audit, and it promises no recovery. Every figure is "by our working", for your licensee to answer.</li>
+    <li>It applies no exchange rates. Each statement must be in the licence's currency.</li>
+    <li>It doesn't handle tiered or sliding-scale rates yet.</li>
+  </ul>
+</section>
+
+<section class="pilot" id="pilot" aria-labelledby="pilot-h">
+  <div>
+    <p class="kicker">Founding pilot</p>
+    <h2 id="pilot-h">One licensee, one period, 30 days, free.</h2>
+    <p>Set up one licence with the terms you agreed, bring in one statement with anything sensitive removed, work the findings and export the reconciliation and a draft clarification letter.</p>
+    <p class="nots">No card. No automatic renewal or charge. Nothing leaves your browser unless you send it.</p>
+<form class="pilot-request" data-key="licenseloom-hx477a" data-product="LicenseLoom" method="post" novalidate>
+<p class="pr-title">Ask for the free 30-day pilot</p>
+<p class="pr-note">Request a 30-day free pilot, subject to availability. No card, charge or automatic renewal. Your contact details and optional message are sent to Detzel Solutions to respond to your inquiry; sample workspace data stays in your browser.</p>
+<div class="pr-grid">
+<label>Full name<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+<label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Company<input name="company" type="text" autocomplete="organization" maxlength="150"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+</div>
+<label class="pr-wide">What would you test first? (optional; please do not include confidential business or personal information)<textarea name="message" rows="3" maxlength="1500"></textarea></label>
+<div class="pr-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" disabled>Request the free pilot</button><noscript><p>Enable JavaScript to use this form, or contact us by email below.</p></noscript>
+<p class="pr-status" role="status" aria-live="polite"></p>
+<p class="pr-alt">Prefer email? Write to <a href="mailto:jaxon@detzelsolutions.com?subject=LicenseLoom%2030-day%20pilot">jaxon@detzelsolutions.com</a>.</p>
+</form>
+  </div>
+  <div class="pilot-act">
+    <a class="btn lime" href="app/#/licence/new">Start the pilot workspace</a>
+    <a class="btn line light" href="app/#/sample">Try the sample first</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="brand/symbol.svg" alt="" width="34" height="34">
+  <p>LicenseLoom checks royalty statements against the licence terms you enter. It isn't legal, accounting or audit advice.</p>
+  <p class="fonts">Set in Fraunces (SIL Open Font License).</p>
+</footer>
+<script src="pilot-request.js" defer></script>
+</body>
+</html>

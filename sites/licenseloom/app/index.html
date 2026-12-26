@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LicenseLoom · Royalty desk</title>
+<meta name="description" content="Check licensees' royalty statements against your licence terms, work each finding to a close, and send a clarification packet.">
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the desk</a>
+<p class="preview-note">Unlisted preview with fictional sample data. Please don't enter real business records.</p>
+<div class="shell">
+  <aside class="rail" aria-label="LicenseLoom">
+    <a class="mark" href="../"><img src="../brand/logo-reverse.svg" alt="LicenseLoom" width="180" height="38"></a>
+    <nav aria-label="Desk sections">
+      <a href="#/" data-nav="desk">Desk</a>
+      <a href="#/review" data-nav="review">Findings <span class="count" id="nav-open"></span></a>
+      <a href="#/statements" data-nav="statements">Statements</a>
+      <a href="#/licences" data-nav="licences">Licences</a>
+      <a href="#/project" data-nav="project">Project</a>
+    </nav>
+    <p class="rail-note" id="save-state">Nothing saved yet</p>
+  </aside>
+  <main id="view" tabindex="-1"><p class="loading">Opening the desk…</p></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
